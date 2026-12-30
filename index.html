@@ -51,6 +51,15 @@ tr.scr{opacity:.45}
 .muted{color:#cbbf9f;font-size:14px}.small{font-size:12px;color:#a99f83}
 a{color:#9fd8ae}
 .confetti{font-size:26px;text-align:center;letter-spacing:6px}
+.likeCard{padding:12px 14px}.likeRow{display:flex;gap:8px;align-items:center}.likeRow .likeTitle{flex:1;font-weight:700}.likeRow button{white-space:nowrap}.likeBtn.liked{background:#f7c948;color:#161616;border-color:#f7c948;font-weight:800}.subPanel{margin-top:10px;background:#101a2e;border:1px solid #2a3a5c;border-radius:10px;padding:10px 12px}.likeNote{margin-top:8px}
+.resultCard{padding:16px}.resultCard h3{margin:0 0 2px;font-size:22px;color:#f7c948}.resultSub{color:#cbbf9f;font-size:14px;margin-bottom:12px}.winLine{font-weight:800;color:#9fd8ae;margin:6px 0 10px}
+.resHead,.resRow{display:grid;grid-template-columns:34px 1fr 52px 52px 52px;gap:8px;align-items:center}.resHead{color:#a99f83;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:0 0 6px}.resHead span:nth-child(n+3),.resRow .pay{text-align:right;font-variant-numeric:tabular-nums}
+.resRow{padding:9px 0;border-top:1px solid #243453;font-size:17px}.resRow .medal{font-size:22px;text-align:center}.resRow .who{font-weight:700;min-width:0}.resRow .who small{display:block;color:#a99f83;font-weight:400;font-size:12px}.resRow.first .who{color:#f7c948}
+.yourBets{margin-top:14px;border-top:1px solid #2a3a5c;padding-top:10px}.yourBets h4{margin:0 0 6px;font-size:15px;color:#cbbf9f;text-transform:uppercase;letter-spacing:.04em}
+.betRow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:6px 0;font-variant-numeric:tabular-nums}.betRow .delta{text-align:right;font-weight:800;min-width:76px}.betRow .delta.pos{color:#9fd8ae}.betRow .delta.neg{color:#ff9aa8}
+.netRow{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #2a3a5c;margin-top:8px;padding-top:10px;font-size:17px}.netRow b{font-variant-numeric:tabular-nums}
+.moreBtn{width:100%;margin-top:12px;background:transparent}.morePayouts{margin-top:8px;color:#cbbf9f;font-size:14px}.morePayouts div{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #243453;font-variant-numeric:tabular-nums}
+.resultNav{display:flex;gap:8px;margin:12px 0}.resultNav button{flex:1;font-size:17px;font-weight:800;padding:14px 10px}
 </style>
 </head>
 <body>
@@ -1565,7 +1574,8 @@ a{color:#9fd8ae}
 (function(){
 'use strict';
 var C=window.HP_CORE, D=window.HP_DATA;
-var LS='fredsfun_tablet_v1', LS_REM='fredsfun_like_dismissed_at', LS_RES='fredsfun_last_results';
+var LS='fredsfun_tablet_v1', LS_REM='fredsfun_like_dismissed_at', LS_RES='fredsfun_last_results', LS_LIKE='fredsfun_liked_shows';
+var subOpen=false, morePayouts=false;
 var today=C.localDateString(new Date());
 var state;
 try{ state=C.migrateState(JSON.parse(localStorage.getItem(LS)||'null'),today,'tablet-html-1'); }
@@ -1593,10 +1603,18 @@ function setVideo(videoId,start){
   document.getElementById('videoLabel').textContent="America's Day at the Races — "+C.raceDateLabel(currentDate);
 }
 function raceByKey(k){var d=day();return d?d.races.filter(function(r){return r.key===k;})[0]:null;}
+function likedShows(){try{return JSON.parse(localStorage.getItem(LS_LIKE)||'{}')||{};}catch(e){return {};}}
 function reminder(){
   var dis=0; try{dis=+localStorage.getItem(LS_REM)||0;}catch(e){}
   if(!C.shouldShowLikeReminder(dis,Date.now()))return '';
-  return '<div class="card">Enjoying America\'s Day at the Races? 👍 <a href="'+C.NYRA_CHANNEL_URL+'" target="_blank" rel="noopener">Like the video and subscribe to NYRA on YouTube</a> <button data-act="dismissRem" aria-label="Dismiss">✕</button></div>';
+  var liked=!!likedShows()[currentDate];
+  var h='<div class="card likeCard"><div class="likeRow"><span class="likeTitle">Enjoying America\'s Day at the Races?</span>'+
+    '<button class="likeBtn'+(liked?' liked':'')+'" data-act="likeToggle" aria-pressed="'+liked+'">👍 '+(liked?'Liked — thanks!':'Like')+'</button>'+
+    '<button data-act="subToggle" aria-expanded="'+subOpen+'">Subscribe '+(subOpen?'▴':'▾')+'</button>'+
+    '<button data-act="dismissRem" aria-label="Dismiss">✕</button></div>'+
+    '<div class="small likeNote">Liking here stays in Fred\'s Fun — tap 👍 on the video to like on YouTube.</div>';
+  if(subOpen)h+='<div class="subPanel">To subscribe, tap <b>Subscribe</b> under the video (or on the NYRA channel) — it stays on YouTube, nothing opens from here.<div style="margin-top:8px"><a href="'+C.NYRA_CHANNEL_URL+'" target="_blank" rel="noopener">Open NYRA channel ↗</a></div></div>';
+  return h+'</div>';
 }
 function header(){
   var opts=options().map(function(o){return '<option value="'+o.date+'"'+(o.date===currentDate?' selected':'')+'>'+esc(o.label)+'</option>';}).join('');
@@ -1664,19 +1682,33 @@ function render(){
     var r=raceByKey(view.raceKey);
     if(!r){view.name='tracks';render();return;}
     var locked=C.isBettingLocked(state,r.key);
-    h+='<div class="bar"><button data-act="races">← '+esc(r.track)+' races</button><button data-act="tracks">← Tracks</button></div>';
-    h+='<h2 style="margin:4px 0">'+trackLogo(r.track,'raceLogo')+esc(r.track)+' · Race '+r.race+'</h2><div class="muted">'+esc(r.surface||'')+' · '+esc(r.distance||'')+' · Post '+esc(r.postTimeET||'')+' ET</div>';
+    if(view.name!=='results'){
+      h+='<div class="bar"><button data-act="races">← '+esc(r.track)+' races</button><button data-act="tracks">← Tracks</button></div>';
+      h+='<h2 style="margin:4px 0">'+trackLogo(r.track,'raceLogo')+esc(r.track)+' · Race '+r.race+'</h2><div class="muted">'+esc(r.surface||'')+' · '+esc(r.distance||'')+' · Post '+esc(r.postTimeET||'')+' ET</div>';
+    }
     if(view.name==='results'&&lastResults[r.key]){
       var m=lastResults[r.key].model, net=lastResults[r.key].net;
-      if(net>0)h+='<div class="confetti">🎉🏇🎉</div><div class="msg"><b>You called it! +'+net+' pts</b></div>';
-      h+='<div class="card podium"><h3>Official results</h3>'+m.top.map(function(f){
-        var pays=[f.win?'Win '+f.win.payout:'',f.placePay?'Place '+f.placePay.payout:'',f.show?'Show '+f.show.payout:''].filter(Boolean).join(' · ');
-        return '<div class="'+(f.place===1?'p1':'')+'">'+['🥇','🥈','🥉'][f.place-1]+' #'+esc(f.post)+' '+esc(f.name)+(f.tied?' (tied)':'')+(pays?'<div class="muted">'+esc(pays)+'</div>':'')+'</div>';
+      function pay(v){return v?Number(v.payout).toFixed(2):'—';}
+      h+='<div class="card resultCard"><h3>Official result</h3><div class="resultSub">'+esc(r.track)+' · Race '+r.race+(m.deadHeat?' · Dead heat':'')+'</div>';
+      if(net>0)h+='<div class="winLine">🎉 You called it!</div>';
+      h+='<div class="resHead"><span></span><span>Horse</span><span>Win</span><span>Place</span><span>Show</span></div>';
+      h+=m.top.map(function(f){
+        return '<div class="resRow'+(f.place===1?' first':'')+'"><span class="medal">'+['🥇','🥈','🥉'][f.place-1]+'</span><span class="who">#'+esc(f.post)+' '+esc(f.name)+(f.tied?'<small>Tied</small>':'')+'</span><span class="pay">'+pay(f.win)+'</span><span class="pay">'+pay(f.placePay)+'</span><span class="pay">'+pay(f.show)+'</span></div>';
       }).join('');
-      if(m.exacta)h+='<div class="muted">Exacta '+m.exacta.combo.join('-')+' paid '+m.exacta.payout+'</div>';
-      if(m.trifecta)h+='<div class="muted">Trifecta '+m.trifecta.combo.join('-')+' paid '+m.trifecta.payout+'</div>';
-      if(m.bets.length)h+=m.bets.map(function(b){return '<div>'+(b.won?'✓ Won':'✕ Lost')+' — '+esc(b.label)+' · '+b.stake+' → '+b.returned+' pts</div>';}).join('');
-      h+='<div><b>Net '+(net>=0?'+':'')+net+' pts · Balance '+state.balance.toLocaleString()+'</b></div></div>'+reminder();
+      h+='<div class="yourBets"><h4>Your bets</h4>';
+      if(m.bets.length)h+=m.bets.map(function(b){var delta=b.returned-b.stake;return '<div class="betRow"><span>'+(b.won?'✓ ':'✕ ')+esc(b.label)+'</span><span>'+pts(b.stake)+'</span><span class="delta '+(delta>=0?'pos':'neg')+'">'+(delta>=0?'+':'')+delta+' pts</span></div>';}).join('');
+      else h+='<div class="muted">No bets on this race.</div>';
+      h+='<div class="netRow"><span>Net</span><b>'+(net>=0?'+':'')+net+' pts</b></div><div class="netRow" style="border:0;margin:0;padding-top:4px"><span class="muted">Balance</span><span>'+pts(state.balance)+'</span></div></div>';
+      var pools=[];
+      if(m.exacta)pools.push(['Exacta '+m.exacta.combo.join('-'),m.exacta.payout]);
+      (m.exactaAlternates||[]).forEach(function(a){pools.push(['Exacta '+a.combo.join('-')+' (tied)',a.payout]);});
+      if(m.trifecta)pools.push(['Trifecta '+m.trifecta.combo.join('-'),m.trifecta.payout]);
+      (m.trifectaAlternates||[]).forEach(function(a){pools.push(['Trifecta '+a.combo.join('-')+' (tied)',a.payout]);});
+      if(pools.length){
+        h+='<button class="moreBtn" data-act="morePayouts" aria-expanded="'+morePayouts+'">More payouts '+(morePayouts?'▴':'▾')+'</button>';
+        if(morePayouts)h+='<div class="morePayouts">'+pools.map(function(x){return '<div><span>'+esc(x[0])+'</span><b>'+Number(x[1]).toFixed(2)+'</b></div>';}).join('')+'</div>';
+      }
+      h+='</div>';
     } else {
       if(locked)h+='<div class="lock">Result already shown for this race — it cannot be bet on again.</div>';
       h+=slipHtml();
@@ -1699,14 +1731,14 @@ function render(){
       else if(lastResults[r.key])h+='<button class="gold" data-act="showResults" style="width:100%">See results</button>';
     }
     var next=C.nextRaceAfter(d.races,r.key,state.settled);
-    h+='<div class="bar">'+(next?'<button class="green" data-act="next" data-key="'+esc(next.key)+'">Next race → '+esc(next.track)+' R'+next.race+'</button>':'<button disabled>No races left</button>')+
+    h+='<div class="'+(view.name==='results'?'resultNav':'bar')+'">'+(next?'<button class="green" data-act="next" data-key="'+esc(next.key)+'">Next race → '+esc(next.track)+' R'+next.race+'</button>':'<button disabled>No races left</button>')+
        '<button data-act="races">Select race</button></div>';
   }
   p.innerHTML=h; bind();
 }
 function openRace(key){
   var r=raceByKey(key); if(!r)return;
-  view={name:'board',track:r.track,raceKey:key}; toast='';
+  view={name:'board',track:r.track,raceKey:key}; toast=''; morePayouts=false;
   setVideo(day().videoId,r.seekSeconds); render();
   document.getElementById('panel').scrollTop=0;
 }
@@ -1738,11 +1770,14 @@ function bind(){
       else if(act==='place'){var pr=C.placeSlip(state);toast=pr.ok?('Placed '+pr.placed+' bet(s) — good luck! 🍀'):pr.error;}
       else if(act==='spot'){var sp=C.claimSpot(state,today);toast=sp.ok?'Fred spots you 100 pts.':'Spot already claimed today.';}
       else if(act==='dismissRem'){try{localStorage.setItem(LS_REM,String(Date.now()));}catch(e){}}
+      else if(act==='likeToggle'){var likedMap=likedShows(); if(likedMap[currentDate])delete likedMap[currentDate]; else likedMap[currentDate]=true; try{localStorage.setItem(LS_LIKE,JSON.stringify(likedMap));}catch(e){}}
+      else if(act==='subToggle'){subOpen=!subOpen;}
+      else if(act==='morePayouts'){morePayouts=!morePayouts;}
       else if(act==='seeResults'&&r){
         var out=C.settleWithResult(state,r.key,r.track+' R'+r.race,currentDate,r.result);
         lastResults[r.key]={model:C.resultsCardModel(r.result,out.detail,out.net),net:out.net};
         try{localStorage.setItem(LS_RES,JSON.stringify(lastResults));}catch(e){}
-        view.name='results'; toast='';
+        view.name='results'; toast=''; morePayouts=false;
         if(r.result.resultRevealSeconds)setVideo(day().videoId,r.result.resultRevealSeconds);
       }
       else if(act==='showResults'){view.name='results';}
