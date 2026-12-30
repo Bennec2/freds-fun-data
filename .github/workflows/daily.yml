@@ -1,0 +1,61 @@
+name: Fred's Fun daily race data
+# Auto-publish ONLY on full validation pass (Earl, 2026-12-29).
+# Cron is UTC: 02:30 UTC = 9:30 p.m. EST (10:30 p.m. EDT);
+# 13:00 UTC = 8:00 a.m. EST (9:00 a.m. EDT) retry/backfill.
+# scripts/daily.js checks today + yesterday in America/Toronto, so the
+# one-hour DST drift does not change which dates are handled.
+on:
+  schedule:
+    - cron: '30 2 * * *'
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Show date YYYY-MM-DD (blank = today + yesterday ET)'
+        required: false
+permissions:
+  contents: write
+  issues: write
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Discover, validate, publish (hold on any error)
+        id: daily
+        run: |
+          set +e
+          node scripts/daily.js "${{ inputs.date }}" 2>&1 | tee daily.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Commit published catalog (validation passed only)
+        if: steps.daily.outputs.exit_code == '0'
+        run: |
+          git config user.name "freds-fun-bot"
+          git config user.email "actions@github.com"
+          git add catalog.json days/
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+          else
+            git commit -m "Publish race data (validation passed)"
+            git push
+          fi
+      - name: Alert on hold / failure (nothing invalid published)
+        if: steps.daily.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Fred's Fun daily data held $(date -u +%F)" \
+            --body "The daily job held and published nothing invalid. Log:
+
+          \`\`\`
+          $(cat daily.log)
+          \`\`\`
+
+          Next: prepare the entries/results/caption trio into inbox/ (automated fetch not yet implemented — see README), then re-run this workflow."
+          exit 1
