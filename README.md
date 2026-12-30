@@ -31,28 +31,56 @@ are used to identify races; no track logos are hosted here.
 
 ## What is automated / what is manual (honest status)
 
-Automated now:
+Automated (fetcher built + proof-gated 2026-12-30):
 
 - **Discovery** (`scripts/discover.js`): NYRA channel RSS + oEmbed,
   accepted only on exact show-title match for the date and @thenyra
   author. A video ID is never guessed. No show = clean no-op.
+- **Fetch** (`scripts/fetch.js`): Horse Racing Nation entries-results
+  (entries, scratches derived from finish accounting, finish order,
+  also-rans, Win/Place/Show + Exacta/Trifecta payouts, dead heats,
+  coupled entries, short-field null pools), cross-checked against
+  heelsdownmag racecards (post times ET, scratches, finish order;
+  Equibase entries/post-time fallback if heelsdown is unavailable).
+  Tracks are **derived from the broadcast captions** (per-race
+  horse-name clusters), never assumed; partial cards publish only the
+  races the broadcast showed. YouTube English auto-captions (via yt-dlp;
+  direct timedtext now returns empty without a proof-of-origin token)
+  give seek/reveal timestamps with confidence flags.
 - **Validation** (`scripts/pipeline.js`): every finisher is a
   non-scratched entry (coupled 1/1A = one interest), all runners
   accounted for, scratches consistent, win payout present, seek <
-  reveal, seeks strictly increasing.
+  reveal, seeks strictly increasing. Any fetch/cross-check/validation
+  error **holds**: nothing publishes, an alert issue opens.
 - **Publish**: day file first, catalog last, sha256 per day; the
-  workflow commits **only on full validation pass** and opens an alert
-  issue on any hold. Schedule: ~9:30 p.m. ET + 8 a.m. ET retry
-  (UTC cron, one-hour DST drift, dates computed in America/Toronto).
+  workflow commits **only on full validation pass**. Schedule:
+  ~9:30 p.m. ET + 8 a.m. ET retry (UTC cron, one-hour DST drift,
+  dates computed in America/Toronto). Fetcher tests
+  (`scripts/fetch.test.js`) gate every run.
+- **Proof gate**: `node scripts/daily.js --proof 2026-12-27` re-fetches
+  a known-good date live and compares counts only (no spoilers).
+  2026-12-30 proof: validation passed; 3 tracks / 30 races / 330 horses /
+  40 scratched / 2 dead heats; names, scratches, post times, finish
+  order, all WPS/Exacta/Trifecta payouts matched known-good exactly;
+  morning line matched 308/330 (Gulfstream source disagreement, HRN vs
+  heelsdown); seeks 29/30 within 5 min of manual index (minute-precision
+  estimates both sides); jockey/trainer are full names vs abbreviated
+  in manual data. Tampa/Santa Anita/Fair Grounds/Laurel cards that day
+  were correctly excluded by caption evidence.
+- **Safe modes**: workflow dispatch `dry-run` (fetch+validate, publish
+  nothing) and `proof` (above).
 
-**Not yet implemented — manual step, not faked:**
+**Manual fallback (always available, wins over fetch):** place a
+prepared trio in `inbox/` — `initial-races-<date>.json`,
+`post-results-<date>.json`, `timestamp-index-<date>.json` — commit, and
+re-run the workflow. The fetched trio is also written to `inbox/` for
+audit when the automated path publishes.
 
-- Automated fetching of entries/results (HRN) and caption timestamps.
-  Until that lands, a prepared trio must be placed in `inbox/`:
-  `initial-races-<date>.json`, `post-results-<date>.json`,
-  `timestamp-index-<date>.json`. If a show is discovered without its
-  trio, the job **holds, publishes nothing, and alerts** via a GitHub
-  issue. That is the intended behaviour, not a silent failure.
+Known limits: a track the captions cannot prove (weak name clusters +
+garbled track name) holds for manual prep rather than guessing;
+Caymanas/Yonkers-type segments with no usable source are excluded by
+the same caption rule; source layout changes hold with the failing
+check named in the alert issue.
 
 ## Clients
 
