@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-30T02:35:26.418Z",
+  "freeWindowDays": 14,
+  "days": [
+    {
+      "date": "2026-11-29",
+      "videoId": "WYhRUFEYtQM",
+      "fullData": true,
+      "races": 20,
+      "tracks": 2,
+      "sha256": "a04e1f2ca45e8002a769648fad5be0ddd8809e8c9e09a61b79fae71a88dcdc6c",
+      "bytes": 50697,
+      "file": "days/2026-11-29.json"
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "ZUSo3QF2SYk",
+      "fullData": true,
+      "races": 17,
+      "tracks": 2,
+      "sha256": "f5fc5966716b764ca2e7c8a6e1130bf04314a21a3eeb1f534f6c45a15b699bbe",
+      "bytes": 43736,
+      "file": "days/2026-12-03.json"
+    },
+    {
+      "date": "2026-12-04",
+      "videoId": "HVbRmTWLMKk",
+      "fullData": true,
+      "races": 27,
+      "tracks": 3,
+      "sha256": "c150a33b02f6027acb37f9c1d6751ede2c87f700dfc1c3ae41c6174f4b0a30eb",
+      "bytes": 69160,
+      "file": "days/2026-12-04.json"
+    },
+    {
+      "date": "2026-12-05",
+      "videoId": "9hVBqpCHiQM",
+      "fullData": true,
+      "races": 31,
+      "tracks": 3,
+      "sha256": "b7cb2022a2363886d4b4a06b32c364c6cb525beb64dfa4228560757bb3183a3c",
+      "bytes": 79963,
+      "file": "days/2026-12-05.json"
+    },
+    {
+      "date": "2026-12-06",
+      "videoId": "MGljyLYUBuQ",
+      "fullData": true,
+      "races": 19,
+      "tracks": 2,
+      "sha256": "b9da13c26145afdeff3e7b74a6ae4049e7ae4018d015456f6a5820684b914543",
+      "bytes": 45872,
+      "file": "days/2026-12-06.json"
+    },
+    {
+      "date": "2026-12-10",
+      "videoId": "H9ANbylCYV8",
+      "fullData": true,
+      "races": 16,
+      "tracks": 2,
+      "sha256": "d3dd4a108e05fcb6f125d29431bacbf61f364cba4b189e0fe466b3922bc19799",
+      "bytes": 44736,
+      "file": "days/2026-12-10.json"
+    },
+    {
+      "date": "2026-12-11",
+      "videoId": "TfphFzGNcyA",
+      "fullData": true,
+      "races": 27,
+      "tracks": 3,
+      "sha256": "b3074db79637c911c039fa6227c0ad27c19685719bd4a323e7fb0c858ad7ec24",
+      "bytes": 75295,
+      "file": "days/2026-12-11.json"
+    },
+    {
+      "date": "2026-12-12",
+      "videoId": "94hD-WpjRaU",
+      "fullData": true,
+      "races": 31,
+      "tracks": 3,
+      "sha256": "332ca4d1d0530c0e033bea6eb8ab38bfeaa7ab28fca0d547ef5d3d09dd1555e5",
+      "bytes": 90822,
+      "file": "days/2026-12-12.json"
+    },
+    {
+      "date": "2026-12-13",
+      "videoId": "pjsyaKPljxY",
+      "fullData": true,
+      "races": 29,
+      "tracks": 3,
+      "sha256": "38070a5310a5f1f044b738299c83d71976e10d4351b8ee2827fa941c0dcedb23",
+      "bytes": 78363,
+      "file": "days/2026-12-13.json"
+    },
+    {
+      "date": "2026-12-17",
+      "videoId": "AQK7ZUK_cKQ",
+      "fullData": true,
+      "races": 17,
+      "tracks": 2,
+      "sha256": "0e6011507ec898f1d866167b6098f74964f0f975b27ee7d60989b3a7fd0cc940",
+      "bytes": 47936,
+      "file": "days/2026-12-17.json"
+    },
+    {
+      "date": "2026-12-18",
+      "videoId": "em7ZQaITGtE",
+      "fullData": true,
+      "races": 29,
+      "tracks": 3,
+      "sha256": "dd46f8b254e09d4c109bcde25911be918c89584de8cef3deaed1eb2d06dca74d",
+      "bytes": 78862,
+      "file": "days/2026-12-18.json"
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "sx7PJA64iLo",
+      "fullData": true,
+      "races": 31,
+      "tracks": 3,
+      "sha256": "008346c8276d6635ac063b4529a933eafbc061299e4eb3c1865767716abf5dc0",
+      "bytes": 88582,
+      "file": "days/2026-12-19.json"
+    },
+    {
+      "date": "2026-12-20",
+      "videoId": "-V9JeR5S9eY",
+      "fullData": true,
+      "races": 30,
+      "tracks": 3,
+      "sha256": "99a614d7ded4a949ff71684bb522ba3d6e58b74bb162ab75bb6fd3ac39db6004",
+      "bytes": 84817,
+      "file": "days/2026-12-20.json"
+    },
+    {
+      "date": "2026-12-24",
+      "videoId": "5b3gaw3Eij0",
+      "fullData": true,
+      "races": 14,
+      "tracks": 2,
+      "sha256": "6120a7fde0697686737d8b63a69edbdd5fee04a96fd4f601dd23a7ba7220e626",
+      "bytes": 35898,
+      "file": "days/2026-12-24.json"
+    },
+    {
+      "date": "2026-12-26",
+      "videoId": "DbViYl_r2GA",
+      "fullData": true,
+      "races": 43,
+      "tracks": 4,
+      "sha256": "c90396bb6c1a71124cc8ffa5c679fb6e7f8480d2ccf471225a9092c614c9ead8",
+      "bytes": 126302,
+      "file": "days/2026-12-26.json"
+    },
+    {
+      "date": "2026-12-27",
+      "videoId": "b1rfRofkdE8",
+      "fullData": true,
+      "races": 30,
+      "tracks": 3,
+      "sha256": "2f6c48fd284012067b35b630437000c18fa144f02058b9ba925fec453de2aade",
+      "bytes": 87646,
+      "file": "days/2026-12-27.json"
+    }
+  ]
+}
