@@ -1,5 +1,8 @@
 name: Fred's Fun daily race data
 # Auto-publish ONLY on full validation pass (Earl, 2026-12-29).
+# Automated fetcher (2026-12-30): HRN entries/results + heelsdown cross-check
+# + YouTube captions (yt-dlp) for seek/reveal and track derivation.
+# Manual fallback: place a prepared trio in inbox/ and re-run; it wins.
 # Cron is UTC: 02:30 UTC = 9:30 p.m. EST (10:30 p.m. EDT);
 # 13:00 UTC = 8:00 a.m. EST (9:00 a.m. EDT) retry/backfill.
 # scripts/daily.js checks today + yesterday in America/Toronto, so the
@@ -13,6 +16,12 @@ on:
       date:
         description: 'Show date YYYY-MM-DD (blank = today + yesterday ET)'
         required: false
+      mode:
+        description: 'run = publish on validation pass; dry-run = fetch+validate only; proof = re-fetch known date and compare'
+        required: false
+        default: 'run'
+        type: choice
+        options: ['run', 'dry-run', 'proof']
 permissions:
   contents: write
   issues: write
@@ -24,20 +33,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Discover, validate, publish (hold on any error)
+      - name: Install yt-dlp (YouTube caption track)
+        run: pip install --quiet yt-dlp
+      - name: Fetcher tests (gate — no green, no publish)
+        run: node scripts/fetch.test.js
+      - name: Discover, fetch, validate, publish (hold on any error)
         id: daily
         run: |
           set +e
-          node scripts/daily.js "${{ inputs.date }}" 2>&1 | tee daily.log
+          if [ "${{ inputs.mode }}" = "proof" ]; then
+            node scripts/daily.js --proof "${{ inputs.date }}" 2>&1 | tee daily.log
+          elif [ "${{ inputs.mode }}" = "dry-run" ]; then
+            node scripts/daily.js --dry-run "${{ inputs.date }}" 2>&1 | tee daily.log
+          else
+            node scripts/daily.js "${{ inputs.date }}" 2>&1 | tee daily.log
+          fi
           code=${PIPESTATUS[0]}
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           exit 0
       - name: Commit published catalog (validation passed only)
-        if: steps.daily.outputs.exit_code == '0'
+        if: steps.daily.outputs.exit_code == '0' && inputs.mode != 'dry-run' && inputs.mode != 'proof'
         run: |
           git config user.name "freds-fun-bot"
           git config user.email "actions@github.com"
-          git add catalog.json days/
+          git add catalog.json days/ inbox/
           if git diff --cached --quiet; then
             echo "Nothing new to publish."
           else
@@ -57,5 +76,5 @@ jobs:
           $(cat daily.log)
           \`\`\`
 
-          Next: prepare the entries/results/caption trio into inbox/ (automated fetch not yet implemented — see README), then re-run this workflow."
+          Next: check the hold reason. Manual fallback: prepare the entries/results/caption trio into inbox/ (initial-races-<date>.json, post-results-<date>.json, timestamp-index-<date>.json), commit it, then re-run this workflow — a manual trio wins over the automated fetch."
           exit 1
