@@ -532,56 +532,108 @@ async function fetchText(url, opts) {
   throw lastErr;
 }
 
-// Direct timedtext fetch now returns an empty body without a proof-of-origin
-// token (verified 2026-12-30); yt-dlp handles that. Try direct first, then
-// yt-dlp if available (workflow installs it; YT_DLP env overrides the command).
-function captionsViaYtDlp(videoId) {
+// Captions (Actions failure 2026-12-30, proof run #2): the old order scraped
+// the watch page FIRST and threw "no caption track" before yt-dlp ever ran.
+// From GitHub Actions' datacenter IPs the watch page is bot-walled (no
+// captionTracks), while locally it loads — but direct timedtext returns an
+// empty body without a proof-of-origin token, and innertube player /
+// get_transcript return UNPLAYABLE / precondition-failed (all verified
+// 2026-12-30). So: yt-dlp FIRST, across player clients, then watch+timedtext.
+// Single non-default clients list subtitles but die on format selection
+// (PO-token: no formats) BEFORE writing them — --ignore-no-formats-error is
+// what lets android/ios/tv/web_embedded actually write the caption file
+// (verified locally: tv/web_embedded/default 19,125 cues, android 4,840).
+// No cookies/secrets. Every attempt's reason is kept for the hold message.
+const YTDLP_CLIENTS = [null, 'tv', 'web_embedded', 'android', 'ios', 'android_vr'];
+function ytDlpArgs(videoId, out, client) {
+  const args = ['--skip-download', '--no-simulate', '--ignore-no-formats-error',
+    '--write-auto-subs', '--write-subs', '--sub-langs', 'en.*',
+    '--sub-format', 'json3', '--no-warnings', '--print', 'DUR:%(duration)s'];
+  if (client) args.push('--extractor-args', 'youtube:player_client=' + client);
+  args.push('-o', out, 'https://www.youtube.com/watch?v=' + videoId);
+  return args;
+}
+function captionsViaYtDlp(videoId, runner) {
   const { execFileSync } = require('child_process');
   const fs = require('fs'), os = require('os'), path = require('path');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'freds-cap-'));
-  const out = path.join(dir, 'cap.%(ext)s');
-  const args = ['--skip-download', '--write-auto-subs', '--write-subs',
-    '--sub-langs', 'en.*', '--sub-format', 'json3', '--no-warnings',
-    '-o', out, 'https://www.youtube.com/watch?v=' + videoId];
-  const attempts = process.env.YT_DLP
-    ? [[process.env.YT_DLP, args]]
-    : [['yt-dlp', args], ['python3', ['-m', 'yt_dlp', ...args]]];
-  let lastErr = null;
-  for (const [cmd, a] of attempts) {
-    try {
-      execFileSync(cmd, a, { timeout: 180000, stdio: ['ignore', 'pipe', 'pipe'] });
-      const file = fs.readdirSync(dir).find(f => f.endsWith('.json3'));
-      if (file) return parseJson3Captions(JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')));
-      lastErr = new Error('yt-dlp produced no caption file');
-    } catch (e) { lastErr = e; }
+  const cmds = process.env.YT_DLP ? [[process.env.YT_DLP, []]]
+    : [['yt-dlp', []], ['python3', ['-m', 'yt_dlp']]];
+  const reasons = [];
+  for (const client of YTDLP_CLIENTS) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'freds-cap-'));
+    const out = path.join(dir, 'cap.%(ext)s');
+    for (const [cmd, pre] of cmds) {
+      try {
+        const stdout = runner
+          ? runner(cmd, [...pre, ...ytDlpArgs(videoId, out, client)], dir)
+          : execFileSync(cmd, [...pre, ...ytDlpArgs(videoId, out, client)],
+              { timeout: 180000, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+        const file = fs.readdirSync(dir).filter(f => f.endsWith('.json3'))
+          .sort((a, b) => fs.statSync(path.join(dir, b)).size - fs.statSync(path.join(dir, a)).size)[0];
+        if (file) {
+          const captions = parseJson3Captions(JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')));
+          if (captions.length >= 50) {
+            const dur = String(stdout).match(/DUR:(\d+)/);
+            return { captions, durationSeconds: dur ? +dur[1] : null,
+              via: 'yt-dlp' + (client ? ':' + client : ':default') };
+          }
+          reasons.push(`${client || 'default'}: only ${captions.length} cues`);
+        } else reasons.push(`${client || 'default'}: no caption file`);
+        break; // command ran; other command would repeat the same client
+      } catch (e) {
+        const tail = String((e.stderr || e.message || '')).replace(/\s+/g, ' ').trim().slice(-160);
+        reasons.push(`${client || 'default'}: ${tail || 'failed'}`);
+        if (e.code !== 'ENOENT') break; // only fall through if binary missing
+      }
+    }
   }
-  throw lastErr || new Error('yt-dlp unavailable');
+  const err = new Error('yt-dlp all clients failed [' + reasons.join(' | ') + ']');
+  err.reasons = reasons;
+  throw err;
 }
 
-async function fetchCaptions(videoId, fetchFn) {
+async function fetchCaptions(videoId, fetchFn, runner) {
   const get = fetchFn || fetchText;
-  const watch = await get('https://www.youtube.com/watch?v=' + videoId, { headers: { 'user-agent': BROWSER_UA, 'accept-language': 'en-US' } });
-  const { tracks, durationSeconds } = extractCaptionTracks(watch);
+  const reasons = [];
+  if (!fetchFn || runner) { // live: yt-dlp first — watch page is bot-walled in Actions
+    try {
+      const r = captionsViaYtDlp(videoId, runner);
+      if (r.durationSeconds) return { ...r, language: 'en', kind: 'asr' };
+      reasons.push('yt-dlp captions ok but duration unknown');
+      var ytCaptions = r;
+    } catch (e) { reasons.push(e.message); }
+  }
+  // Watch page + timedtext (fixture path, and live fallback for duration).
+  let watch = '';
+  try {
+    watch = await get('https://www.youtube.com/watch?v=' + videoId,
+      { headers: { 'user-agent': BROWSER_UA, 'accept-language': 'en-US' } });
+  } catch (e) { reasons.push('watch fetch: ' + e.message); }
+  const { tracks, durationSeconds } = extractCaptionTracks(watch || '');
+  if (typeof ytCaptions !== 'undefined' && ytCaptions) {
+    if (durationSeconds) return { ...ytCaptions, durationSeconds, language: 'en', kind: 'asr' };
+    reasons.push('watch page gave no duration either');
+  }
   const en = tracks.find(t => /^en/i.test(t.languageCode || '')) || tracks[0];
-  if (!en || !en.baseUrl) throw new FetchHold('no caption track on video ' + videoId + ' — hold for manual timestamps');
-  let captions = null, via = 'timedtext';
+  if (!en || !en.baseUrl) {
+    reasons.push(/not a bot|Sign in to confirm/i.test(watch || '')
+      ? 'watch page bot wall (sign-in to confirm)'
+      : 'watch page has no captionTracks');
+    throw new FetchHold('captions unavailable for ' + videoId + ' [' +
+      reasons.join(' | ').slice(0, 600) + '] — hold for manual timestamps');
+  }
+  let captions = null;
   try {
     const url = en.baseUrl.replace(/\\u0026/g, '&') + (en.baseUrl.includes('fmt=') ? '' : '&fmt=json3');
     captions = parseJson3Captions(JSON.parse(await get(url)));
     if (captions.length < 50) captions = null;
   } catch (e) { captions = null; }
   if (!captions) {
-    if (fetchFn) throw new FetchHold('caption track empty/unparsable for ' + videoId);
-    try { captions = captionsViaYtDlp(videoId); via = 'yt-dlp'; }
-    catch (e) {
-      throw new FetchHold('captions unavailable for ' + videoId +
-        ' (timedtext empty, yt-dlp failed: ' + String(e.message).slice(0, 120) + ') — hold for manual timestamps');
-    }
+    throw new FetchHold('captions unavailable for ' + videoId +
+      ' [timedtext empty (PO token)' + (reasons.length ? ' | ' + reasons.join(' | ') : '') +
+      '] — hold for manual timestamps');
   }
-  if (!captions || captions.length < 50) {
-    throw new FetchHold(`caption track too short (${captions ? captions.length : 0} cues) for ${videoId}`);
-  }
-  return { captions, durationSeconds, language: en.languageCode, kind: en.kind || 'manual', via };
+  return { captions, durationSeconds, language: en.languageCode, kind: en.kind || 'manual', via: 'timedtext' };
 }
 
 // Main: fetchShow(date, videoId, title, opts{fetchText}) -> {initial, post, index, report}
@@ -767,6 +819,6 @@ if (require.main === module) {
     .catch(e => { console.error(e.message); process.exit(2); });
 }
 
-module.exports = { fetchShow, fetchCaptions, parseHrn, parseHeels, parseEquibase, equibaseUrl, htmlToLines,
+module.exports = { fetchShow, fetchCaptions, captionsViaYtDlp, ytDlpArgs, YTDLP_CLIENTS, parseHrn, parseHeels, parseEquibase, equibaseUrl, htmlToLines,
   extractCaptionTracks, parseJson3Captions, raceCluster, densestWindow,
   assembleTrack, FetchHold, CANDIDATE_TRACKS, normName, postMinutes };

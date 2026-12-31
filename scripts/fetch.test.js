@@ -215,6 +215,43 @@ const E = (post, name, extra) => Object.assign({ post, name }, extra || {});
       /no candidate track|no track proved/);
   });
 
+  await t('captions: yt-dlp args ignore missing formats (PO-token clients)', () => {
+    const a = F.ytDlpArgs('vid123', '/tmp/cap.%(ext)s', 'android');
+    assert.ok(a.includes('--ignore-no-formats-error'));
+    assert.ok(a.includes('--no-simulate'));
+    assert.ok(a.join(' ').includes('player_client=android'));
+    assert.ok(F.YTDLP_CLIENTS.includes('tv') && F.YTDLP_CLIENTS.includes('ios'));
+  });
+
+  await t('captions: yt-dlp client fallback — bot-walled clients, android writes', () => {
+    const fs = require('fs'), path = require('path');
+    const tried = [];
+    const runner = (cmd, args, dir) => {
+      const client = (args.join(' ').match(/player_client=(\w+)/) || [])[1] || 'default';
+      tried.push(client);
+      if (client !== 'android') {
+        const e = new Error('ERROR: Sign in to confirm you are not a bot');
+        e.stderr = 'ERROR: Sign in to confirm you are not a bot'; throw e;
+      }
+      const events = Array.from({ length: 80 }, (_, i) =>
+        ({ tStartMs: i * 60000, segs: [{ utf8: 'race call ' + i }] }));
+      fs.writeFileSync(path.join(dir, 'cap.en.json3'), JSON.stringify({ events }));
+      return 'DUR:23750\n';
+    };
+    const r = F.captionsViaYtDlp('vid123', runner);
+    assert.strictEqual(r.via, 'yt-dlp:android');
+    assert.strictEqual(r.durationSeconds, 23750);
+    assert.strictEqual(r.captions.length, 80);
+    assert.deepStrictEqual(tried, ['default', 'tv', 'web_embedded', 'android']);
+  });
+
+  await t('captions: all routes fail -> hold with per-client diagnostics', async () => {
+    const runner = () => { const e = new Error('bot'); e.stderr = 'Sign in to confirm'; throw e; };
+    await assert.rejects(
+      () => F.fetchCaptions('vid123', async () => 'Sign in to confirm you are not a bot', runner),
+      /captions unavailable.*yt-dlp all clients failed.*bot wall/);
+  });
+
   await t('compare: counts only, material equality', () => {
     const day = { initial: { tracks: [{ track: 'Belmont Park', races: [{ race: 1, postTimeET: '1:00 PM',
         surface: 'Dirt', distance: '1 miles', horses: [{ post: 1, name: 'Alpha', jockey: 'J One',
