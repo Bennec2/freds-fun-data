@@ -1,0 +1,2004 @@
+{
+  "show": "America's Day at the Races - Thursday, December 31, 2026",
+  "date": "2026-12-31",
+  "videoId": "KQDaQq4qwxU",
+  "durationSeconds": 20680,
+  "sources": {
+    "Belmont Park": "https://entries.horseracingnation.com/entries-results/belmont-park/2026-12-31",
+    "Gulfstream Park": "https://entries.horseracingnation.com/entries-results/gulfstream-park/2026-12-31"
+  },
+  "payoutNote": "HRN pool tables are headed \"$2 Payout\": Exacta/Trifecta base 2; Win/Place/Show standard $2 base.",
+  "revealNote": "Reveal = caption race-call cluster end + ~2 min buffer (minute-precision estimate).",
+  "races": [
+    {
+      "track": "Belmont Park",
+      "race": 1,
+      "postTimeET": "11:40 AM",
+      "seekSeconds": 475,
+      "resultRevealSeconds": 958,
+      "resultRevealTimestamp": "0:15:58",
+      "revealConfidence": "high",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 0:11:55-0:13:58; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 3,
+          "name": "Cybertapping (102*)",
+          "winPayout": 16.22,
+          "placePayout": 6.58,
+          "showPayout": 3.42
+        },
+        {
+          "position": 2,
+          "post": 2,
+          "name": "George St. (94*)",
+          "winPayout": null,
+          "placePayout": 3.48,
+          "showPayout": 2.32
+        },
+        {
+          "position": 3,
+          "post": 9,
+          "name": "Diamond Juan (90*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 3.04
+        },
+        {
+          "position": 4,
+          "post": 5,
+          "name": "Ticket to Fame (82*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 1,
+          "name": "Tan Man"
+        },
+        {
+          "position": 6,
+          "post": 4,
+          "name": "Inclusivity"
+        },
+        {
+          "position": 7,
+          "post": 7,
+          "name": "Which One"
+        },
+        {
+          "position": 8,
+          "post": 6,
+          "name": "Never Scared"
+        },
+        {
+          "position": 9,
+          "post": 8,
+          "name": "Meshach"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "3-2",
+        "posts": [
+          3,
+          2
+        ],
+        "payout": 38.92,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "3-2-9",
+        "posts": [
+          3,
+          2,
+          9
+        ],
+        "payout": 142.84,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": []
+    },
+    {
+      "track": "Belmont Park",
+      "race": 2,
+      "postTimeET": "12:10 PM",
+      "seekSeconds": 2191,
+      "resultRevealSeconds": 2790,
+      "resultRevealTimestamp": "0:46:30",
+      "revealConfidence": "medium",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 0:40:31-0:44:30; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 6,
+          "name": "Domestic Problems (90*)",
+          "winPayout": 5.72,
+          "placePayout": 3.72,
+          "showPayout": 3.54
+        },
+        {
+          "position": 2,
+          "post": 10,
+          "name": "Sonoran Storm (90*)",
+          "winPayout": null,
+          "placePayout": 9,
+          "showPayout": 7.14
+        },
+        {
+          "position": 3,
+          "post": 8,
+          "name": "Derby Camm (88*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 9.78
+        },
+        {
+          "position": 4,
+          "post": 1,
+          "name": "Girvinite (87*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 3,
+          "name": "Time to Celebrate"
+        },
+        {
+          "position": 6,
+          "post": 4,
+          "name": "Job"
+        },
+        {
+          "position": 7,
+          "post": 2,
+          "name": "Angelic Angel"
+        },
+        {
+          "position": 8,
+          "post": 7,
+          "name": "Lake Martin"
+        },
+        {
+          "position": 9,
+          "post": 9,
+          "name": "Fortuitous Bounce"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "6-10",
+        "posts": [
+          6,
+          10
+        ],
+        "payout": 69.86,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "6-10-8",
+        "posts": [
+          6,
+          10,
+          8
+        ],
+        "payout": 542.48,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 5,
+          "name": "Royal Velocity"
+        }
+      ]
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 1,
+      "postTimeET": "12:20 PM",
+      "seekSeconds": 2891,
+      "resultRevealSeconds": 3416,
+      "resultRevealTimestamp": "0:56:56",
+      "revealConfidence": "low",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 0:52:11-0:54:56; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 1,
+          "name": "Playful Tease (78*)",
+          "winPayout": 5,
+          "placePayout": 3.6,
+          "showPayout": 3.2
+        },
+        {
+          "position": 2,
+          "post": 2,
+          "name": "Bellacielo (68*)",
+          "winPayout": null,
+          "placePayout": 8.8,
+          "showPayout": 4.4
+        },
+        {
+          "position": 3,
+          "post": 4,
+          "name": "Sayitatleast Twice (68*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 5.4
+        },
+        {
+          "position": 4,
+          "post": 3,
+          "name": "R Nashvegas (62*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 5,
+          "name": "Rainbow Lightning"
+        },
+        {
+          "position": 6,
+          "post": 6,
+          "name": "Zacarra"
+        },
+        {
+          "position": 7,
+          "post": 8,
+          "name": "Empress Ruler"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "1-2",
+        "posts": [
+          1,
+          2
+        ],
+        "payout": 29.4,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "1-2-4",
+        "posts": [
+          1,
+          2,
+          4
+        ],
+        "payout": 111.8,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 7,
+          "name": "Orphan Warrior"
+        }
+      ]
+    },
+    {
+      "track": "Belmont Park",
+      "race": 3,
+      "postTimeET": "12:39 PM",
+      "seekSeconds": 3939,
+      "resultRevealSeconds": 4530,
+      "resultRevealTimestamp": "1:15:30",
+      "revealConfidence": "medium",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 1:09:39-1:13:30; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 9,
+          "name": "Toxic Gray (110*)",
+          "winPayout": 21.42,
+          "placePayout": 10.1,
+          "showPayout": 7.12
+        },
+        {
+          "position": 2,
+          "post": 4,
+          "name": "Billal (109*)",
+          "winPayout": null,
+          "placePayout": 3.42,
+          "showPayout": 2.74
+        },
+        {
+          "position": 3,
+          "post": 6,
+          "name": "Disparate Impact (103*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 15.58
+        },
+        {
+          "position": 4,
+          "post": 10,
+          "name": "Tacticality (102*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 2,
+          "name": "Twenty Four Mamba"
+        },
+        {
+          "position": 6,
+          "post": 3,
+          "name": "Garden of War"
+        },
+        {
+          "position": 7,
+          "post": 1,
+          "name": "Breslau"
+        },
+        {
+          "position": 8,
+          "post": 7,
+          "name": "Osbourne"
+        },
+        {
+          "position": 9,
+          "post": 5,
+          "name": "Amberjack"
+        },
+        {
+          "position": 10,
+          "post": 11,
+          "name": "Mischievous Angel"
+        },
+        {
+          "position": 11,
+          "post": 8,
+          "name": "Fess"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "9-4",
+        "posts": [
+          9,
+          4
+        ],
+        "payout": 95.68,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "9-4-6",
+        "posts": [
+          9,
+          4,
+          6
+        ],
+        "payout": 1318.6,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": []
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 2,
+      "postTimeET": "12:49 PM",
+      "seekSeconds": 4581,
+      "resultRevealSeconds": 5181,
+      "resultRevealTimestamp": "1:26:21",
+      "revealConfidence": "low",
+      "revealBasis": "anchor-estimate",
+      "revealNote": "Weak caption mentions; reveal estimated from post time. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 3,
+          "name": "La Dolce Vita (125*)",
+          "winPayout": 4.4,
+          "placePayout": 3.8,
+          "showPayout": 2.1
+        },
+        {
+          "position": 2,
+          "post": 6,
+          "name": "Adios Tootsie (115*)",
+          "winPayout": null,
+          "placePayout": 9,
+          "showPayout": 3.6
+        },
+        {
+          "position": 3,
+          "post": 5,
+          "name": "Flowko (106*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 2.4
+        },
+        {
+          "position": 4,
+          "post": 2,
+          "name": "Alpenglow (100*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 4,
+          "name": "Sugar Doll"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "3-6",
+        "posts": [
+          3,
+          6
+        ],
+        "payout": 42.8,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "3-6-5",
+        "posts": [
+          3,
+          6,
+          5
+        ],
+        "payout": 137,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 1,
+          "name": "Secret Revenge"
+        },
+        {
+          "post": 7,
+          "name": "Sunglow"
+        }
+      ]
+    },
+    {
+      "track": "Belmont Park",
+      "race": 4,
+      "postTimeET": "1:08 PM",
+      "seekSeconds": 5802,
+      "resultRevealSeconds": 6336,
+      "resultRevealTimestamp": "1:45:36",
+      "revealConfidence": "high",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 1:40:42-1:43:36; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 2,
+          "name": "Waltzing Home (94*)",
+          "winPayout": 16.64,
+          "placePayout": 8.72,
+          "showPayout": 7.1
+        },
+        {
+          "position": 2,
+          "post": 1,
+          "name": "Mysticious (90*)",
+          "winPayout": null,
+          "placePayout": 3.62,
+          "showPayout": 2.98
+        },
+        {
+          "position": 3,
+          "post": 8,
+          "name": "Mariska (88*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 6.6
+        },
+        {
+          "position": 4,
+          "post": 5,
+          "name": "Honey Honey (83*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 10,
+          "name": "Ready Set Roll"
+        },
+        {
+          "position": 6,
+          "post": 9,
+          "name": "Willow's Sunrise"
+        },
+        {
+          "position": 7,
+          "post": 7,
+          "name": "Promised Vow"
+        },
+        {
+          "position": 8,
+          "post": 4,
+          "name": "Glamping"
+        },
+        {
+          "position": 9,
+          "post": 11,
+          "name": "Claim the Throne"
+        },
+        {
+          "position": 10,
+          "post": 3,
+          "name": "Riley Red"
+        },
+        {
+          "position": 11,
+          "post": 6,
+          "name": "Targa"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "2-1",
+        "posts": [
+          2,
+          1
+        ],
+        "payout": 49.98,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "2-1-8",
+        "posts": [
+          2,
+          1,
+          8
+        ],
+        "payout": 610.44,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": []
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 3,
+      "postTimeET": "1:18 PM",
+      "seekSeconds": 6214,
+      "resultRevealSeconds": 6724,
+      "resultRevealTimestamp": "1:52:04",
+      "revealConfidence": "medium",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 1:47:34-1:50:04; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 6,
+          "name": "Expert Witness (94*)",
+          "winPayout": 4,
+          "placePayout": 2.4,
+          "showPayout": 2.1
+        },
+        {
+          "position": 2,
+          "post": 3,
+          "name": "Cuddy's Lucky (86*)",
+          "winPayout": null,
+          "placePayout": 3,
+          "showPayout": 2.8
+        },
+        {
+          "position": 3,
+          "post": 4,
+          "name": "Holy Cow (83*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 3.8
+        },
+        {
+          "position": 4,
+          "post": 2,
+          "name": "Ching Ching (66*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 5,
+          "name": "Riyah Al Nil"
+        },
+        {
+          "position": 6,
+          "post": 1,
+          "name": "La Reine Guerriere"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "6-3",
+        "posts": [
+          6,
+          3
+        ],
+        "payout": 13.4,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "6-3-4",
+        "posts": [
+          6,
+          3,
+          4
+        ],
+        "payout": 81.2,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 7,
+          "name": "Marilyn's Mate"
+        }
+      ]
+    },
+    {
+      "track": "Belmont Park",
+      "race": 5,
+      "postTimeET": "1:38 PM",
+      "seekSeconds": 7612,
+      "resultRevealSeconds": 8201,
+      "resultRevealTimestamp": "2:16:41",
+      "revealConfidence": "high",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 2:10:52-2:14:41; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 4,
+          "name": "Vino Frizzante (88*)",
+          "winPayout": 31.88,
+          "placePayout": 12.94,
+          "showPayout": 7.76
+        },
+        {
+          "position": 2,
+          "post": 7,
+          "name": "Can't Fool Me (89*)",
+          "winPayout": null,
+          "placePayout": 5.18,
+          "showPayout": 3.9
+        },
+        {
+          "position": 3,
+          "post": 12,
+          "name": "Minari (88*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 4.3
+        },
+        {
+          "position": 4,
+          "post": 6,
+          "name": "Rose Lisa (86*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 3,
+          "name": "Moonlight Gal"
+        },
+        {
+          "position": 6,
+          "post": 5,
+          "name": "Immigration Law"
+        },
+        {
+          "position": 7,
+          "post": 2,
+          "name": "Hidden Presence"
+        },
+        {
+          "position": 8,
+          "post": 1,
+          "name": "Bobby Jean"
+        },
+        {
+          "position": 9,
+          "post": 9,
+          "name": "Pistol Liz Ablazen"
+        },
+        {
+          "position": 10,
+          "post": 11,
+          "name": "Lupine"
+        },
+        {
+          "position": 11,
+          "post": 10,
+          "name": "Amy's Light"
+        },
+        {
+          "position": 12,
+          "post": 8,
+          "name": "Queen Rocket"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "4-7",
+        "posts": [
+          4,
+          7
+        ],
+        "payout": 187.5,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "4-7-12",
+        "posts": [
+          4,
+          7,
+          12
+        ],
+        "payout": 1252.16,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 13,
+          "name": "Peace Posey"
+        },
+        {
+          "post": 14,
+          "name": "Zo Zucchera"
+        },
+        {
+          "post": 15,
+          "name": "Ur Desire"
+        }
+      ]
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 4,
+      "postTimeET": "1:47 PM",
+      "seekSeconds": 8188,
+      "resultRevealSeconds": 8774,
+      "resultRevealTimestamp": "2:26:14",
+      "revealConfidence": "low",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 2:20:28-2:24:14; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 6,
+          "name": "Musical Power (107*)",
+          "winPayout": 5,
+          "placePayout": 3.2,
+          "showPayout": 2.1
+        },
+        {
+          "position": 2,
+          "post": 4,
+          "name": "With Kindness (96*)",
+          "winPayout": null,
+          "placePayout": 4.2,
+          "showPayout": 3
+        },
+        {
+          "position": 3,
+          "post": 7,
+          "name": "The Package (97*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 2.6
+        },
+        {
+          "position": 4,
+          "post": 5,
+          "name": "Elsie's Smile (92*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 1,
+          "name": "Khozy Me Up"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "6-4",
+        "posts": [
+          6,
+          4
+        ],
+        "payout": 21.6,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "6-4-7",
+        "posts": [
+          6,
+          4,
+          7
+        ],
+        "payout": 68.2,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 2,
+          "name": "Phoebeinwonderland"
+        },
+        {
+          "post": 3,
+          "name": "Ellagio"
+        }
+      ]
+    },
+    {
+      "track": "Belmont Park",
+      "race": 6,
+      "postTimeET": "2:08 PM",
+      "seekSeconds": 9500,
+      "resultRevealSeconds": 10074,
+      "resultRevealTimestamp": "2:47:54",
+      "revealConfidence": "high",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 2:42:20-2:45:54; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 2,
+          "name": "Wall Street Mogul (110*)",
+          "winPayout": 6.28,
+          "placePayout": 4.02,
+          "showPayout": 2.52
+        },
+        {
+          "position": 2,
+          "post": 3,
+          "name": "All Cylinders (109*)",
+          "winPayout": null,
+          "placePayout": 9.3,
+          "showPayout": 5.18
+        },
+        {
+          "position": 3,
+          "post": 4,
+          "name": "Old Time Rocknroll (108*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 2.56
+        },
+        {
+          "position": 4,
+          "post": 6,
+          "name": "Oxford Street (103*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 5,
+          "name": "Democracy Defender"
+        },
+        {
+          "position": 6,
+          "post": 11,
+          "name": "Sam's Rocket"
+        },
+        {
+          "position": 7,
+          "post": 7,
+          "name": "Weseeulator"
+        },
+        {
+          "position": 8,
+          "post": 8,
+          "name": "I'm a Gunner"
+        },
+        {
+          "position": 9,
+          "post": 1,
+          "name": "Oasis Beacon"
+        },
+        {
+          "position": 10,
+          "post": 10,
+          "name": "Newspaper Boy"
+        },
+        {
+          "position": 11,
+          "post": 9,
+          "name": "Transformative"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "2-3",
+        "posts": [
+          2,
+          3
+        ],
+        "payout": 50.92,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "2-3-4",
+        "posts": [
+          2,
+          3,
+          4
+        ],
+        "payout": 136.44,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": []
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 5,
+      "postTimeET": "2:17 PM",
+      "seekSeconds": 10037,
+      "resultRevealSeconds": 10584,
+      "resultRevealTimestamp": "2:56:24",
+      "revealConfidence": "medium",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 2:51:17-2:54:24; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 6,
+          "name": "Aloha Lani (107*)",
+          "winPayout": 7.2,
+          "placePayout": 3.4,
+          "showPayout": 3.6
+        },
+        {
+          "position": 2,
+          "post": 8,
+          "name": "Tompkins Bend (86*)",
+          "winPayout": null,
+          "placePayout": 6.8,
+          "showPayout": 5.4
+        },
+        {
+          "position": 3,
+          "post": 10,
+          "name": "Rosabella Gold (84*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 5.2
+        },
+        {
+          "position": 4,
+          "post": 9,
+          "name": "Caribou (82*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 1,
+          "name": "Lady Cross"
+        },
+        {
+          "position": 6,
+          "post": 3,
+          "name": "Southern Kiss"
+        },
+        {
+          "position": 7,
+          "post": 5,
+          "name": "Bessan"
+        },
+        {
+          "position": 8,
+          "post": 7,
+          "name": "Roccarosso Rocket"
+        },
+        {
+          "position": 9,
+          "post": 2,
+          "name": "Don'tcallmehoney"
+        },
+        {
+          "position": 10,
+          "post": 11,
+          "name": "Breaker"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "6-8",
+        "posts": [
+          6,
+          8
+        ],
+        "payout": 62.4,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "6-8-10",
+        "posts": [
+          6,
+          8,
+          10
+        ],
+        "payout": 491.8,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 4,
+          "name": "Coralline"
+        }
+      ]
+    },
+    {
+      "track": "Belmont Park",
+      "race": 7,
+      "postTimeET": "2:38 PM",
+      "seekSeconds": 11317,
+      "resultRevealSeconds": 11877,
+      "resultRevealTimestamp": "3:17:57",
+      "revealConfidence": "high",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 3:12:37-3:15:57; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 4,
+          "name": "Vintage Vino (118*)",
+          "winPayout": 6.84,
+          "placePayout": 5.06,
+          "showPayout": 3.54
+        },
+        {
+          "position": 2,
+          "post": 11,
+          "name": "Masayoshi (117*)",
+          "winPayout": null,
+          "placePayout": 13.94,
+          "showPayout": 7.9
+        },
+        {
+          "position": 3,
+          "post": 1,
+          "name": "Light Cav (115*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 5.94
+        },
+        {
+          "position": 4,
+          "post": 9,
+          "name": "Dream Dancer (116*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 10,
+          "name": "Come Full Circle"
+        },
+        {
+          "position": 6,
+          "post": 6,
+          "name": "Twohonestmischief"
+        },
+        {
+          "position": 7,
+          "post": 3,
+          "name": "Snare"
+        },
+        {
+          "position": 8,
+          "post": 5,
+          "name": "Determinedfinisher"
+        },
+        {
+          "position": 9,
+          "post": 7,
+          "name": "Freaky"
+        },
+        {
+          "position": 10,
+          "post": 2,
+          "name": "Manly Fireball"
+        },
+        {
+          "position": 11,
+          "post": 12,
+          "name": "Heroic Dose"
+        },
+        {
+          "position": 12,
+          "post": 8,
+          "name": "Midnight Rocket"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "4-11",
+        "posts": [
+          4,
+          11
+        ],
+        "payout": 80.22,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "4-11-1",
+        "posts": [
+          4,
+          11,
+          1
+        ],
+        "payout": 391.36,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 13,
+          "name": "Smooth Transition"
+        },
+        {
+          "post": 14,
+          "name": "Go Dharma"
+        },
+        {
+          "post": 15,
+          "name": "Sequential"
+        }
+      ]
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 6,
+      "postTimeET": "2:47 PM",
+      "seekSeconds": 11880,
+      "resultRevealSeconds": 12397,
+      "resultRevealTimestamp": "3:26:37",
+      "revealConfidence": "low",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 3:22:00-3:24:37; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 3,
+          "name": "You Be the Judge (109*)",
+          "winPayout": 8.2,
+          "placePayout": 3,
+          "showPayout": 2.6
+        },
+        {
+          "position": 2,
+          "post": 7,
+          "name": "Slew Diva (102*)",
+          "winPayout": null,
+          "placePayout": 2.6,
+          "showPayout": 2.2
+        },
+        {
+          "position": 3,
+          "post": 1,
+          "name": "Bella Jak (101*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 3.6
+        },
+        {
+          "position": 4,
+          "post": 2,
+          "name": "Brenna (94*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 6,
+          "name": "Ranch Life"
+        },
+        {
+          "position": 6,
+          "post": 4,
+          "name": "Fully Entitled"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "3-7",
+        "posts": [
+          3,
+          7
+        ],
+        "payout": 21.8,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "3-7-1",
+        "posts": [
+          3,
+          7,
+          1
+        ],
+        "payout": 61,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 5,
+          "name": "Windrush"
+        }
+      ]
+    },
+    {
+      "track": "Belmont Park",
+      "race": 8,
+      "postTimeET": "3:09 PM",
+      "seekSeconds": 12784,
+      "resultRevealSeconds": 13369,
+      "resultRevealTimestamp": "3:42:49",
+      "revealConfidence": "medium",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 3:37:04-3:40:49; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 2,
+          "name": "Eff Thirty Five (106*)",
+          "winPayout": 33.16,
+          "placePayout": 12.74,
+          "showPayout": 6.56
+        },
+        {
+          "position": 2,
+          "post": 3,
+          "name": "Pay the Piper (104*)",
+          "winPayout": null,
+          "placePayout": 4.12,
+          "showPayout": 3
+        },
+        {
+          "position": 3,
+          "post": 5,
+          "name": "Kid Cairo (101*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 3.74
+        },
+        {
+          "position": 4,
+          "post": 4,
+          "name": "Arkhipov (101*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 10,
+          "name": "Papa Yo"
+        },
+        {
+          "position": 6,
+          "post": 1,
+          "name": "National Archive"
+        },
+        {
+          "position": 7,
+          "post": 7,
+          "name": "Jack and Jim"
+        },
+        {
+          "position": 8,
+          "post": 9,
+          "name": "Write Off Jerry"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "2-3",
+        "posts": [
+          2,
+          3
+        ],
+        "payout": 100.8,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "2-3-5",
+        "posts": [
+          2,
+          3,
+          5
+        ],
+        "payout": 351.24,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 6,
+          "name": "Promissio"
+        },
+        {
+          "post": 8,
+          "name": "Magnanimous Max"
+        }
+      ]
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 7,
+      "postTimeET": "3:18 PM",
+      "seekSeconds": 13447,
+      "resultRevealSeconds": 14047,
+      "resultRevealTimestamp": "3:54:07",
+      "revealConfidence": "low",
+      "revealBasis": "anchor-estimate",
+      "revealNote": "Weak caption mentions; reveal estimated from post time. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 4,
+          "name": "Swaggish (118*)",
+          "winPayout": 16.2,
+          "placePayout": 5,
+          "showPayout": 3.2
+        },
+        {
+          "position": 2,
+          "post": 5,
+          "name": "Banneker (111*)",
+          "winPayout": null,
+          "placePayout": 4.4,
+          "showPayout": 3.2
+        },
+        {
+          "position": 3,
+          "post": 2,
+          "name": "Swirvin (110*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 3.2
+        },
+        {
+          "position": 4,
+          "post": 6,
+          "name": "Fadethenoise (106*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 7,
+          "name": "Raydar Control"
+        },
+        {
+          "position": 6,
+          "post": 8,
+          "name": "Bold N Breezy"
+        },
+        {
+          "position": 7,
+          "post": 1,
+          "name": "Proud American"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "4-5",
+        "posts": [
+          4,
+          5
+        ],
+        "payout": 62.2,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "4-5-2",
+        "posts": [
+          4,
+          5,
+          2
+        ],
+        "payout": 260.4,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 3,
+          "name": "I'm Tuff Enough"
+        }
+      ]
+    },
+    {
+      "track": "Belmont Park",
+      "race": 9,
+      "postTimeET": "3:40 PM",
+      "seekSeconds": 15066,
+      "resultRevealSeconds": 15650,
+      "resultRevealTimestamp": "4:20:50",
+      "revealConfidence": "high",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 4:15:06-4:18:50; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 1,
+          "name": "Keepthedreamalive (109*)",
+          "winPayout": 15.66,
+          "placePayout": 9.46,
+          "showPayout": 5.7
+        },
+        {
+          "position": 2,
+          "post": 3,
+          "name": "Trail of Gold (107*)",
+          "winPayout": null,
+          "placePayout": 15.74,
+          "showPayout": 9.68
+        },
+        {
+          "position": 3,
+          "post": 2,
+          "name": "Prime Connection (106*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 6.44
+        },
+        {
+          "position": 4,
+          "post": 6,
+          "name": "Candy Moonshine (105*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 9,
+          "name": "Spirit Bear"
+        },
+        {
+          "position": 6,
+          "post": 10,
+          "name": "Lika Rolling Stone"
+        },
+        {
+          "position": 7,
+          "post": 11,
+          "name": "Baby Sassicaia"
+        },
+        {
+          "position": 8,
+          "post": 7,
+          "name": "New Rose"
+        },
+        {
+          "position": 9,
+          "post": 4,
+          "name": "Correto"
+        },
+        {
+          "position": 10,
+          "post": 12,
+          "name": "Profound Change"
+        },
+        {
+          "position": 11,
+          "post": 8,
+          "name": "Boxed Wine"
+        },
+        {
+          "position": 12,
+          "post": 5,
+          "name": "Khokela Miss"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "1-3",
+        "posts": [
+          1,
+          3
+        ],
+        "payout": 207.86,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "1-3-2",
+        "posts": [
+          1,
+          3,
+          2
+        ],
+        "payout": 900.2,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 13,
+          "name": "Midtown Lights"
+        }
+      ]
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 8,
+      "postTimeET": "3:49 PM",
+      "seekSeconds": 15304,
+      "resultRevealSeconds": 15796,
+      "resultRevealTimestamp": "4:23:16",
+      "revealConfidence": "low",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 4:19:04-4:21:16; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 1,
+          "name": "Thought Control (118*)",
+          "winPayout": 2.8,
+          "placePayout": 2.4,
+          "showPayout": 2.1
+        },
+        {
+          "position": 2,
+          "post": 4,
+          "name": "Takecareofbusiness (111*)",
+          "winPayout": null,
+          "placePayout": 8,
+          "showPayout": 3
+        },
+        {
+          "position": 3,
+          "post": 8,
+          "name": "Learntodiscover (GB) (110*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 3.4
+        },
+        {
+          "position": 4,
+          "post": 2,
+          "name": "Test Factor (106*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 6,
+          "name": "Zakinthos"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "1-4",
+        "posts": [
+          1,
+          4
+        ],
+        "payout": 24.8,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "1-4-8",
+        "posts": [
+          1,
+          4,
+          8
+        ],
+        "payout": 98.6,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 3,
+          "name": "Xy Speed"
+        },
+        {
+          "post": 5,
+          "name": "General Bradley"
+        },
+        {
+          "post": 7,
+          "name": "Quereme Pass"
+        }
+      ]
+    },
+    {
+      "track": "Belmont Park",
+      "race": 10,
+      "postTimeET": "4:10 PM",
+      "seekSeconds": 16302,
+      "resultRevealSeconds": 16882,
+      "resultRevealTimestamp": "4:41:22",
+      "revealConfidence": "high",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 4:35:42-4:39:22; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 7,
+          "name": "Chips and Fish (120*)",
+          "winPayout": 20.76,
+          "placePayout": 8.68,
+          "showPayout": 5.24
+        },
+        {
+          "position": 2,
+          "post": 11,
+          "name": "Arabian Power (116*)",
+          "winPayout": null,
+          "placePayout": 6,
+          "showPayout": 4.14
+        },
+        {
+          "position": 3,
+          "post": 9,
+          "name": "Duty (113*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 5.18
+        },
+        {
+          "position": 4,
+          "post": 5,
+          "name": "Extraordinary One (GB) (109*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 12,
+          "name": "Spring Decision"
+        },
+        {
+          "position": 6,
+          "post": 8,
+          "name": "Vanderbilt"
+        },
+        {
+          "position": 7,
+          "post": 10,
+          "name": "Pivotal Moment"
+        },
+        {
+          "position": 8,
+          "post": 4,
+          "name": "Tap to Mischief"
+        },
+        {
+          "position": 9,
+          "post": 1,
+          "name": "Hot Spun"
+        },
+        {
+          "position": 10,
+          "post": 3,
+          "name": "Bold Love"
+        },
+        {
+          "position": 11,
+          "post": 6,
+          "name": "Paraclete"
+        },
+        {
+          "position": 12,
+          "post": 2,
+          "name": "The Pauly Factor"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "7-11",
+        "posts": [
+          7,
+          11
+        ],
+        "payout": 128.88,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "7-11-9",
+        "posts": [
+          7,
+          11,
+          9
+        ],
+        "payout": 842.2,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 13,
+          "name": "Azizam"
+        },
+        {
+          "post": 14,
+          "name": "No Compromise"
+        }
+      ]
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 9,
+      "postTimeET": "4:19 PM",
+      "seekSeconds": 17143,
+      "resultRevealSeconds": 17730,
+      "resultRevealTimestamp": "4:55:30",
+      "revealConfidence": "medium",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 4:49:43-4:53:30; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 8,
+          "name": "Kerry's Kiss (126*)",
+          "winPayout": 4.2,
+          "placePayout": 3.2,
+          "showPayout": 2.6
+        },
+        {
+          "position": 2,
+          "post": 6,
+          "name": "Yellow Feathers (121*)",
+          "winPayout": null,
+          "placePayout": 14.6,
+          "showPayout": 5.2
+        },
+        {
+          "position": 3,
+          "post": 5,
+          "name": "Atarah (118*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 3.6
+        },
+        {
+          "position": 4,
+          "post": 1,
+          "name": "Chatter (113*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 3,
+          "name": "Fantastic Flame"
+        },
+        {
+          "position": 6,
+          "post": 2,
+          "name": "Beyond Belief"
+        },
+        {
+          "position": 7,
+          "post": 9,
+          "name": "She's a Gamer"
+        },
+        {
+          "position": 8,
+          "post": 7,
+          "name": "Bombacha Veloz"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "8-6",
+        "posts": [
+          8,
+          6
+        ],
+        "payout": 107.6,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "8-6-5",
+        "posts": [
+          8,
+          6,
+          5
+        ],
+        "payout": 422.6,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 4,
+          "name": "Laigina"
+        }
+      ]
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 10,
+      "postTimeET": "4:49 PM",
+      "seekSeconds": 19114,
+      "resultRevealSeconds": 19691,
+      "resultRevealTimestamp": "5:28:11",
+      "revealConfidence": "medium",
+      "revealBasis": "caption",
+      "revealNote": "Race call in captions 5:22:34-5:26:11; reveal 2 min after cluster end. Estimate.",
+      "finishOrder": [
+        {
+          "position": 1,
+          "post": 7,
+          "name": "Outer Harbor (121*)",
+          "winPayout": 18.4,
+          "placePayout": 12,
+          "showPayout": 5.8
+        },
+        {
+          "position": 2,
+          "post": 2,
+          "name": "Ghosts Lil Secret (111*)",
+          "winPayout": null,
+          "placePayout": 7,
+          "showPayout": 3.6
+        },
+        {
+          "position": 3,
+          "post": 8,
+          "name": "Pan Pan (108*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": 2.4
+        },
+        {
+          "position": 4,
+          "post": 3,
+          "name": "Friendship Sloop (102*)",
+          "winPayout": null,
+          "placePayout": null,
+          "showPayout": null
+        }
+      ],
+      "alsoRan": [
+        {
+          "position": 5,
+          "post": 5,
+          "name": "Portixol"
+        },
+        {
+          "position": 6,
+          "post": 6,
+          "name": "Jackie Blue"
+        },
+        {
+          "position": 7,
+          "post": 9,
+          "name": "I Love Ines"
+        },
+        {
+          "position": 8,
+          "post": 4,
+          "name": "Falina Blue"
+        }
+      ],
+      "payoutBase": 2,
+      "exacta": {
+        "combination": "7-2",
+        "posts": [
+          7,
+          2
+        ],
+        "payout": 107.8,
+        "base": 2
+      },
+      "trifecta": {
+        "combination": "7-2-8",
+        "posts": [
+          7,
+          2,
+          8
+        ],
+        "payout": 269.2,
+        "base": 2
+      },
+      "deadHeat": false,
+      "notes": [],
+      "scratched": [
+        {
+          "post": 1,
+          "name": "Miel Et Citron"
+        }
+      ]
+    }
+  ]
+}

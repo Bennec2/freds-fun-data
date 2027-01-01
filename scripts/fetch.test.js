@@ -128,6 +128,36 @@ const E = (post, name, extra) => Object.assign({ post, name }, extra || {});
     assert.strictEqual(races[0].horses.find(h => h.post === '1A').scratched, true);
   });
 
+  await t('heels card-only page (no Result/Racecard headings) parses; scratch check deferred', () => {
+    // Live shape 2026-12-31: heelsdown card posted, results not yet, so no
+    // headings and scratched horses still carry program numbers.
+    const html = '<html><body><h2>11:40 Maiden</h2>' +
+      '<p>1 1/16 Miles &middot; All Weather Track &middot; 5 runners &middot; Purse $75,000</p>' +
+      '<table><tr><th>#</th><th>Horse</th><th>Jockey / trainer</th><th>Wgt (lb)</th><th>Morning line</th></tr>' +
+      ['Alpha', 'Beta', 'Gamma', 'Delta', 'Echo'].map((nm, i) =>
+        `<tr><td>${i + 1}</td><td>${nm}</td><td>J One T One</td><td>123</td><td>5-1</td></tr>`).join('') +
+      '</table></body></html>';
+    const heels = F.parseHeels(html, 'Belmont Park', '2026-12-31');
+    assert.strictEqual(heels.length, 1);
+    assert.strictEqual(heels[0].postTimeET, '11:40 AM');
+    assert.strictEqual(heels[0].card.length, 5);
+    assert.strictEqual(heels[0].result.length, 0);
+    assert.strictEqual(heels[0].distance, '1 1/16 miles');
+    assert.strictEqual(heels[0].surface, 'All Weather Track');
+    const hrn = F.parseHrn(hrnPage('Belmont Park', [hrnRace({
+      entries: [E(1, 'Alpha'), E(2, 'Beta'), E(3, 'Gamma'), E(4, 'Delta'), E(5, 'Echo')],
+      finish: [{ post: 1, name: 'Alpha', win: 8, place: 4, show: 3 },
+               { post: 2, name: 'Beta', place: 3, show: 2.6 },
+               { post: 3, name: 'Gamma', show: 2.8 },
+               { post: 4, name: 'Delta' }],
+      also: [], pools: [['Exacta', '1-2', '30.00'], ['Trifecta', '1-2-3', '90.00']],
+    })]), 'Belmont Park', '2026-12-31');
+    const errors = [];
+    const races = F.assembleTrack('Belmont Park', '2026-12-31', hrn, heels, errors);
+    assert.deepStrictEqual(errors, []);
+    assert.strictEqual(races[0].horses.find(h => h.post === 5).scratched, true);
+  });
+
   await t('captions: captionTracks extraction + json3 parse + cluster', () => {
     const watch = '<html>"lengthSeconds":"3600","captionTracks":[{"baseUrl":"https://www.youtube.com/api/timedtext?v=x\\u0026lang=en","languageCode":"en","kind":"asr"}]</html>';
     const { tracks, durationSeconds } = F.extractCaptionTracks(watch);
@@ -250,6 +280,22 @@ const E = (post, name, extra) => Object.assign({ post, name }, extra || {});
     await assert.rejects(
       () => F.fetchCaptions('vid123', async () => 'Sign in to confirm you are not a bot', runner),
       /captions unavailable.*yt-dlp all clients failed.*bot wall/);
+  });
+
+  await t('track inclusion: small-field track aired vs not-aired track', () => {
+    const mk = (distincts, mentions) => ({
+      hrnRaces: distincts.map(() => ({})),
+      clusters: distincts.map(d => ({ window: d ? { distinct: d } : null })),
+      strongRaces: distincts.filter(d => d >= 4).length,
+      trackMentions: mentions,
+    });
+    // Gulfstream 2026-12-31 shape: 4 strong, 8 moderate, 2 mentions -> in.
+    assert.strictEqual(F.trackIncluded(mk([3, 2, 5, 3, 6, 3, 1, 3, 5, 4], 2)), true);
+    // Not aired: no clusters -> out. Sparse collisions -> out.
+    assert.strictEqual(F.trackIncluded(mk([0, 0, 0, 1, 0, 0, 1, 0, 0], 0)), false);
+    assert.strictEqual(F.trackIncluded(mk([4, 4, 4, 0, 0, 0, 0, 0, 0, 0], 0)), false);
+    // Classic: strong + mentions -> in.
+    assert.strictEqual(F.trackIncluded(mk([7, 5, 6, 8], 93)), true);
   });
 
   await t('compare: counts only, material equality', () => {

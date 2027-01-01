@@ -1,0 +1,1776 @@
+{
+  "show": "America's Day at the Races - Thursday, December 31, 2026",
+  "date": "2026-12-31",
+  "tracks": [
+    {
+      "track": "Belmont Park",
+      "races": [
+        {
+          "race": 1,
+          "postTimeET": "11:40 AM",
+          "surface": "All Weather Track",
+          "distance": "1 1/16 miles",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Tan Man",
+              "jockey": "Antonio Fresu",
+              "trainer": "Rudy R. Rodriguez",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "George St.",
+              "jockey": "Manuel Franco",
+              "trainer": "Brad H. Cox",
+              "morningLine": "2/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Cybertapping",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Linda Rice",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Inclusivity",
+              "jockey": "Samuel Marin",
+              "trainer": "Riley Mott",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Ticket to Fame",
+              "jockey": "David Egan",
+              "trainer": "Thomas Morley",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Never Scared",
+              "jockey": "Rajiv Maragh",
+              "trainer": "Chad Summers",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Which One",
+              "jockey": "Dylan Davis",
+              "trainer": "J. Kent Sweezey",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Meshach",
+              "jockey": "Vincent Cheminaud",
+              "trainer": "Phil Schoenthal",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Diamond Juan",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "Jose M. Jimenez",
+              "morningLine": "20/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 2,
+          "postTimeET": "12:10 PM",
+          "surface": "All Weather Track",
+          "distance": "6 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Girvinite",
+              "jockey": "Gokhan Kocakaya",
+              "trainer": "Chetram Bhigroog",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Angelic Angel",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "Mark A. Hennig",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Time to Celebrate",
+              "jockey": "Antonio Fresu",
+              "trainer": "Richard E. Dutrow, Jr.",
+              "morningLine": "5/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Job",
+              "jockey": "Manuel Franco",
+              "trainer": "Brad H. Cox",
+              "morningLine": "2/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Royal Velocity",
+              "jockey": "Romero Ramsay Maragh",
+              "trainer": "Naipaul Chatterpaul",
+              "morningLine": "15/1",
+              "scratched": true
+            },
+            {
+              "post": 6,
+              "name": "Domestic Problems",
+              "jockey": "Jose Lezcano",
+              "trainer": "Melanie Giddings",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Lake Martin",
+              "jockey": "Samuel Marin",
+              "trainer": "H. Graham Motion",
+              "morningLine": "4/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Derby Camm",
+              "jockey": "Christopher Elliott",
+              "trainer": "James T. Ryerson",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Fortuitous Bounce",
+              "jockey": "Luis Raul Rivera, Jr.",
+              "trainer": "Chad Summers",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Sonoran Storm",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Joe Sharp",
+              "morningLine": "12/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 3,
+          "postTimeET": "12:39 PM",
+          "surface": "All Weather Track",
+          "distance": "6 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Breslau",
+              "jockey": "Vincent Cheminaud",
+              "trainer": "Michael Miceli",
+              "morningLine": "5/2",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Twenty Four Mamba",
+              "jockey": "Dylan Davis",
+              "trainer": "Amelia J. Green",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Garden of War",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "Mark E. Casse",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Billal",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Linda Rice",
+              "morningLine": "4/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Amberjack",
+              "jockey": "David Egan",
+              "trainer": "Jorge Delgado",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Disparate Impact",
+              "jockey": "Jorge Ruiz",
+              "trainer": "Marcelo Arenas",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Osbourne",
+              "jockey": "Manuel Franco",
+              "trainer": "Linda Rice",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Fess",
+              "jockey": "Favinho Villa Pino",
+              "trainer": "Eduardo E. Jones",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Toxic Gray",
+              "jockey": "Jose Lezcano",
+              "trainer": "Michael Miceli",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Tacticality",
+              "jockey": "Antonio Fresu",
+              "trainer": "Rudy R. Rodriguez",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 11,
+              "name": "Mischievous Angel",
+              "jockey": "Samuel Marin",
+              "trainer": "Jorge R. Abreu",
+              "morningLine": "12/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 4,
+          "postTimeET": "1:08 PM",
+          "surface": "All Weather Track",
+          "distance": "6 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Mysticious",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "Rodolphe Brisset",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Waltzing Home",
+              "jockey": "Jose Lezcano",
+              "trainer": "Carlos F. Martin",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Riley Red",
+              "jockey": "Dylan Davis",
+              "trainer": "Rob Atras",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Glamping",
+              "jockey": "David Egan",
+              "trainer": "David P. Duggan",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Honey Honey",
+              "jockey": "Antonio Fresu",
+              "trainer": "Anthony W. Dutrow",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Targa",
+              "jockey": "Rajiv Maragh",
+              "trainer": "Kevin Attard",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Promised Vow",
+              "jockey": "Samuel Marin",
+              "trainer": "Brittany T. Russell",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Mariska",
+              "jockey": "Romero Ramsay Maragh",
+              "trainer": "Rudy R. Rodriguez",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Willow's Sunrise",
+              "jockey": "Luis Raul Rivera, Jr.",
+              "trainer": "Melanie Giddings",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Ready Set Roll",
+              "jockey": "Manuel Franco",
+              "trainer": "Chad C. Brown",
+              "morningLine": "5/2",
+              "scratched": false
+            },
+            {
+              "post": 11,
+              "name": "Claim the Throne",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "William I. Mott",
+              "morningLine": "5/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 5,
+          "postTimeET": "1:38 PM",
+          "surface": "All Weather Track",
+          "distance": "1 1/16 miles",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Bobby Jean",
+              "jockey": "Manuel Franco",
+              "trainer": "Ilkay Kantarmaci",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Hidden Presence",
+              "jockey": "Rajiv Maragh",
+              "trainer": "Orlando Noda",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Moonlight Gal",
+              "jockey": "Jose Lezcano",
+              "trainer": "Chris J. Englehart",
+              "morningLine": "5/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Vino Frizzante",
+              "jockey": "Jonathan Nolasco",
+              "trainer": "James W. Ferraro",
+              "morningLine": "4/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Immigration Law",
+              "jockey": "Jatniel Ramos",
+              "trainer": "Ralph D'Alessandro",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Rose Lisa",
+              "jockey": "Romero Ramsay Maragh",
+              "trainer": "Linda K. Dixon",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Can't Fool Me",
+              "jockey": "Vincent Cheminaud",
+              "trainer": "Horacio De Paz",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Queen Rocket",
+              "jockey": "Jorge Ruiz",
+              "trainer": "Michael Charles Aro",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Pistol Liz Ablazen",
+              "jockey": "Christopher Elliott",
+              "trainer": "Gustavo Rodriguez",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Amy's Light",
+              "jockey": "Luis Raul Rivera, Jr.",
+              "trainer": "Edmund Pringle",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 11,
+              "name": "Lupine",
+              "jockey": "Dylan Davis",
+              "trainer": "Raymond Handal",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 12,
+              "name": "Minari",
+              "jockey": "Samuel Marin",
+              "trainer": "Keri Brion",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 13,
+              "name": "Peace Posey",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Tedston Holder",
+              "morningLine": "30/1",
+              "scratched": true
+            },
+            {
+              "post": 14,
+              "name": "Zo Zucchera",
+              "jockey": "Vincent Cheminaud",
+              "trainer": "Steven Chircop",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 15,
+              "name": "Ur Desire",
+              "jockey": "Gokhan Kocakaya",
+              "trainer": "Ilkay Kantarmaci",
+              "morningLine": "30/1",
+              "scratched": true
+            }
+          ]
+        },
+        {
+          "race": 6,
+          "postTimeET": "2:08 PM",
+          "surface": "All Weather Track",
+          "distance": "1 1/16 miles",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Oasis Beacon",
+              "jockey": "Darragh Keenan",
+              "trainer": "Michael Keady",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Wall Street Mogul",
+              "jockey": "Manuel Franco",
+              "trainer": "Chad C. Brown",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "All Cylinders",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "George Weaver",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Old Time Rocknroll",
+              "jockey": "Jose Lezcano",
+              "trainer": "Linda Rice",
+              "morningLine": "3/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Democracy Defender",
+              "jockey": "Samuel Marin",
+              "trainer": "Jorge R. Abreu",
+              "morningLine": "4/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Oxford Street",
+              "jockey": "David Egan",
+              "trainer": "Jorge Delgado",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Weseeulator",
+              "jockey": "Dylan Davis",
+              "trainer": "Bruce R. Brown",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "I'm a Gunner",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Amelia J. Green",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Transformative",
+              "jockey": "Jorge Ruiz",
+              "trainer": "H. Graham Motion",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Newspaper Boy",
+              "jockey": "Jatniel Ramos",
+              "trainer": "Anthony W. Dutrow",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 11,
+              "name": "Sam's Rocket",
+              "jockey": "Reylu Gutierrez",
+              "trainer": "Devon Gittens",
+              "morningLine": "20/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 7,
+          "postTimeET": "2:38 PM",
+          "surface": "All Weather Track",
+          "distance": "1 1/8 miles",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Light Cav",
+              "jockey": "Jorge Ruiz",
+              "trainer": "Michael J. Maker",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Manly Fireball",
+              "jockey": "Darragh Keenan",
+              "trainer": "Michael Keady",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Snare",
+              "jockey": "Manuel Franco",
+              "trainer": "Linda Rice",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Vintage Vino",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "Mertkan Kantarmaci",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Determinedfinisher",
+              "jockey": "David Egan",
+              "trainer": "Jorge Delgado",
+              "morningLine": "4/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Twohonestmischief",
+              "jockey": "Antonio Fresu",
+              "trainer": "Chris J. Englehart",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Freaky",
+              "jockey": "Dylan Davis",
+              "trainer": "Raymond Handal",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Midnight Rocket",
+              "jockey": "Jose Lezcano",
+              "trainer": "Linda Rice",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Dream Dancer",
+              "jockey": "Samuel Marin",
+              "trainer": "Jose Francisco D'Angelo",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Come Full Circle",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Joe Sharp",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 11,
+              "name": "Masayoshi",
+              "jockey": "Gokhan Kocakaya",
+              "trainer": "Ilkay Kantarmaci",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 12,
+              "name": "Heroic Dose",
+              "jockey": "Luis Raul Rivera, Jr.",
+              "trainer": "Dale A. Desruisseaux",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 13,
+              "name": "Smooth Transition",
+              "jockey": "Jatniel Ramos",
+              "trainer": "Fernando Abreu",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 14,
+              "name": "Go Dharma",
+              "jockey": "Gokhan Kocakaya",
+              "trainer": "Naipaul Chatterpaul",
+              "morningLine": "30/1",
+              "scratched": true
+            },
+            {
+              "post": 15,
+              "name": "Sequential",
+              "jockey": "Christopher Elliott",
+              "trainer": "Orlando Noda",
+              "morningLine": "5/1",
+              "scratched": true
+            }
+          ]
+        },
+        {
+          "race": 8,
+          "postTimeET": "3:09 PM",
+          "surface": "All Weather Track",
+          "distance": "1 5/8 miles",
+          "horses": [
+            {
+              "post": 1,
+              "name": "National Archive",
+              "jockey": "Antonio Fresu",
+              "trainer": "Miguel Clement",
+              "morningLine": "3/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Eff Thirty Five",
+              "jockey": "Gokhan Kocakaya",
+              "trainer": "Steven I. Schauer",
+              "morningLine": "5/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Pay the Piper",
+              "jockey": "Dylan Davis",
+              "trainer": "Chad C. Brown",
+              "morningLine": "5/2",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Arkhipov",
+              "jockey": "Jose Lezcano",
+              "trainer": "Rob Atras",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Kid Cairo",
+              "jockey": "Samuel Marin",
+              "trainer": "Kelsey Danner",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Promissio",
+              "jockey": "Forest Boyce",
+              "trainer": "Lacey Gaudet",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 7,
+              "name": "Jack and Jim",
+              "jockey": "Manuel Franco",
+              "trainer": "H. Graham Motion",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Magnanimous Max",
+              "jockey": "Christopher Elliott",
+              "trainer": "Linda Rice",
+              "morningLine": "15/1",
+              "scratched": true
+            },
+            {
+              "post": 9,
+              "name": "Write Off Jerry",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "Jamie Ness",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Papa Yo",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Linda Rice",
+              "morningLine": "15/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 9,
+          "postTimeET": "3:40 PM",
+          "surface": "All Weather Track",
+          "distance": "1 1/16 miles",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Keepthedreamalive",
+              "jockey": "Dylan Davis",
+              "trainer": "Todd M. Beattie",
+              "morningLine": "5/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Prime Connection",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Linda Rice",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Trail of Gold",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "David G. Donk",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Correto",
+              "jockey": "Samuel Marin",
+              "trainer": "H. Graham Motion",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Khokela Miss",
+              "jockey": "Jatniel Ramos",
+              "trainer": "Benjamin W. Perkins, Jr.",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Candy Moonshine",
+              "jockey": "Jose Lezcano",
+              "trainer": "Michael E. Gorham",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "New Rose",
+              "jockey": "Antonio Fresu",
+              "trainer": "Jena M. Antonucci",
+              "morningLine": "5/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Boxed Wine",
+              "jockey": "Manuel Franco",
+              "trainer": "Ilkay Kantarmaci",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Spirit Bear",
+              "jockey": "Christopher Elliott",
+              "trainer": "Ilkay Kantarmaci",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Lika Rolling Stone",
+              "jockey": "Dalila A. Rivera",
+              "trainer": "Antonio Arriaga",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 11,
+              "name": "Baby Sassicaia",
+              "jockey": "Gokhan Kocakaya",
+              "trainer": "Norman C. Follett",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 12,
+              "name": "Profound Change",
+              "jockey": "Jorge Ruiz",
+              "trainer": "Mark Shuman",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 13,
+              "name": "Midtown Lights",
+              "jockey": "Manuel Franco",
+              "trainer": "Orlando Noda",
+              "morningLine": "30/1",
+              "scratched": true
+            }
+          ]
+        },
+        {
+          "race": 10,
+          "postTimeET": "4:10 PM",
+          "surface": "All Weather Track",
+          "distance": "6 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Hot Spun",
+              "jockey": "Romero Ramsay Maragh",
+              "trainer": "Jesus Romero",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "The Pauly Factor",
+              "jockey": "Antonio Fresu",
+              "trainer": "Richard E. Dutrow, Jr.",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Bold Love",
+              "jockey": "Favinho Villa Pino",
+              "trainer": "Richard Metivier",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Tap to Mischief",
+              "jockey": "Gokhan Kocakaya",
+              "trainer": "Ilkay Kantarmaci",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Extraordinary One",
+              "jockey": "Jatniel Ramos",
+              "trainer": "Edmund D. Davis",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Paraclete",
+              "jockey": "Vincent Cheminaud",
+              "trainer": "Arnaud Delacour",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Chips and Fish",
+              "jockey": "Luis Raul Rivera, Jr.",
+              "trainer": "Michelle Giangiulio",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Vanderbilt",
+              "jockey": "Dylan Davis",
+              "trainer": "Michael Miceli",
+              "morningLine": "5/2",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Duty",
+              "jockey": "Kendrick Carmouche",
+              "trainer": "Steve Klesaris",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Pivotal Moment",
+              "jockey": "Samuel Marin",
+              "trainer": "Miguel Clement",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 11,
+              "name": "Arabian Power",
+              "jockey": "Manuel Franco",
+              "trainer": "Rudy R. Rodriguez",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 12,
+              "name": "Spring Decision",
+              "jockey": "Jorge Ruiz",
+              "trainer": "Niall Saville",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 13,
+              "name": "Azizam",
+              "jockey": "Edgard J. Zayas",
+              "trainer": "Mertkan Kantarmaci",
+              "morningLine": "30/1",
+              "scratched": true
+            },
+            {
+              "post": 14,
+              "name": "No Compromise",
+              "jockey": "Manuel Franco",
+              "trainer": "Linda Rice",
+              "morningLine": "5/1",
+              "scratched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track": "Gulfstream Park",
+      "races": [
+        {
+          "race": 1,
+          "postTimeET": "12:20 PM",
+          "surface": "Dirt",
+          "distance": "6 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Playful Tease",
+              "jockey": "Miguel Angel Vasquez",
+              "trainer": "Michael Yates",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Bellacielo",
+              "jockey": "Diego A. Herrera",
+              "trainer": "David Fawkes",
+              "morningLine": "9/2",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "R Nashvegas",
+              "jockey": "Tyler Gaffalione",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "3/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Sayitatleast Twice",
+              "jockey": "Jesus M. Rios",
+              "trainer": "Antonio Sano",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Rainbow Lightning",
+              "jockey": "Leonel Reyes",
+              "trainer": "Brendan P. Walsh",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Zacarra",
+              "jockey": "Heriberto Figueroa",
+              "trainer": "Heather Smullen",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Orphan Warrior",
+              "jockey": "Carol Cedeno",
+              "trainer": "Benny C. Cadahia",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 8,
+              "name": "Empress Ruler",
+              "jockey": "Luis Saez",
+              "trainer": "Jose Francisco D'Angelo",
+              "morningLine": "5/2",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 2,
+          "postTimeET": "12:49 PM",
+          "surface": "Turf",
+          "distance": "5 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Secret Revenge",
+              "jockey": "Mario Gutierrez",
+              "trainer": "Michael Lerman",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 2,
+              "name": "Alpenglow",
+              "jockey": "Leonel Reyes",
+              "trainer": "Jose Francisco D'Angelo",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "La Dolce Vita",
+              "jockey": "Micah J. Husbands",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "9/5",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Sugar Doll",
+              "jockey": "Luis Saez",
+              "trainer": "Brian A. Lynch",
+              "morningLine": "2/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Flowko",
+              "jockey": "Marcos Meneses",
+              "trainer": "Rory C. Miller",
+              "morningLine": "9/2",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Adios Tootsie",
+              "jockey": "Miguel Angel Vasquez",
+              "trainer": "Michael Yates",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Sunglow",
+              "jockey": "Javier Castellano",
+              "trainer": "Joseph F. Orseno",
+              "morningLine": "6/1",
+              "scratched": true
+            }
+          ]
+        },
+        {
+          "race": 3,
+          "postTimeET": "1:18 PM",
+          "surface": "Dirt",
+          "distance": "1 Mile",
+          "horses": [
+            {
+              "post": 1,
+              "name": "La Reine Guerriere",
+              "jockey": "Edgar Perez",
+              "trainer": "Luis Duco",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Ching Ching",
+              "jockey": "Jonathan Santos",
+              "trainer": "Michael S. Morrison",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Cuddy's Lucky",
+              "jockey": "Edwin Gonzalez",
+              "trainer": "Kelly J. Breen",
+              "morningLine": "4/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Holy Cow",
+              "jockey": "Pedro Pena",
+              "trainer": "Bruno Tessore",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Riyah Al Nil",
+              "jockey": "Julio E. Felix",
+              "trainer": "Douglas J. Seyler",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Expert Witness",
+              "jockey": "Leonel Reyes",
+              "trainer": "Michael Lerman",
+              "morningLine": "9/5",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Marilyn's Mate",
+              "jockey": "Paco Lopez",
+              "trainer": "Michael Lerman",
+              "morningLine": "8/5",
+              "scratched": true
+            }
+          ]
+        },
+        {
+          "race": 4,
+          "postTimeET": "1:47 PM",
+          "surface": "All Weather Track",
+          "distance": "5 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Khozy Me Up",
+              "jockey": "Paco Lopez",
+              "trainer": "Laura Cazares",
+              "morningLine": "5/2",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Phoebeinwonderland",
+              "jockey": "Jesus M. Rios",
+              "trainer": "Jose A. Gallegos",
+              "morningLine": "8/1",
+              "scratched": true
+            },
+            {
+              "post": 3,
+              "name": "Ellagio",
+              "jockey": "Julio E. Felix",
+              "trainer": "Monica McGoey",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 4,
+              "name": "With Kindness",
+              "jockey": "Leonel Reyes",
+              "trainer": "Jose A. Gallegos",
+              "morningLine": "5/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Elsie's Smile",
+              "jockey": "Ismerio Villalobos",
+              "trainer": "Monica McGoey",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Musical Power",
+              "jockey": "Luis Saez",
+              "trainer": "Jose Francisco D'Angelo",
+              "morningLine": "3/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "The Package",
+              "jockey": "Jonathan Santos",
+              "trainer": "Frank J. Regalbuto",
+              "morningLine": "9/2",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 5,
+          "postTimeET": "2:17 PM",
+          "surface": "Turf",
+          "distance": "5 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Lady Cross",
+              "jockey": "Edgar Perez",
+              "trainer": "Pedro R. Garcia",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Don'tcallmehoney",
+              "jockey": "Jose E. Morelos",
+              "trainer": "Fernando Abreu",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Southern Kiss",
+              "jockey": "Javier Castellano",
+              "trainer": "Mark E. Casse",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Coralline",
+              "jockey": "Micah J. Husbands",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "6/1",
+              "scratched": true
+            },
+            {
+              "post": 5,
+              "name": "Bessan",
+              "jockey": "Leonel Reyes",
+              "trainer": "Tareq Moubarak",
+              "morningLine": "10/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Aloha Lani",
+              "jockey": "Tyler Gaffalione",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "4/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Roccarosso Rocket",
+              "jockey": "Diego A. Herrera",
+              "trainer": "Kathleen O'Connell",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Tompkins Bend",
+              "jockey": "Jaime A. Torres",
+              "trainer": "Riley Mott",
+              "morningLine": "5/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "Caribou",
+              "jockey": "John R. Velazquez",
+              "trainer": "Riley Mott",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 10,
+              "name": "Rosabella Gold",
+              "jockey": "Miguel Angel Vasquez",
+              "trainer": "Ian R. Wilkes",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 11,
+              "name": "Breaker",
+              "jockey": "Luis Saez",
+              "trainer": "Todd A. Pletcher",
+              "morningLine": "9/2",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 6,
+          "postTimeET": "2:47 PM",
+          "surface": "Dirt",
+          "distance": "6 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Bella Jak",
+              "jockey": "David Boraco",
+              "trainer": "Luis Duco",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Brenna",
+              "jockey": "Miguel Angel Vasquez",
+              "trainer": "Sebastian Pulgarin",
+              "morningLine": "9/5",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "You Be the Judge",
+              "jockey": "Diego A. Herrera",
+              "trainer": "Steven Owens",
+              "morningLine": "9/2",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Fully Entitled",
+              "jockey": "Paco Lopez",
+              "trainer": "Kathryn Davey",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Windrush",
+              "jockey": "Samuel Camacho, Jr.",
+              "trainer": "Luis M. Ramirez",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 6,
+              "name": "Ranch Life",
+              "jockey": "Rafael Perez",
+              "trainer": "Nicholas Vaccarezza",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Slew Diva",
+              "jockey": "Marcos Meneses",
+              "trainer": "Amador Merei Sanchez",
+              "morningLine": "5/2",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 7,
+          "postTimeET": "3:18 PM",
+          "surface": "All Weather Track",
+          "distance": "5 1/2 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Proud American",
+              "jockey": "Carol Cedeno",
+              "trainer": "Mary E. Eppler",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Swirvin",
+              "jockey": "Micah J. Husbands",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "I'm Tuff Enough",
+              "jockey": "Jozbin Z. Santana",
+              "trainer": "Andy P. Williams",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 4,
+              "name": "Swaggish",
+              "jockey": "Leonel Reyes",
+              "trainer": "Sam Wilensky",
+              "morningLine": "5/2",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Banneker",
+              "jockey": "Paco Lopez",
+              "trainer": "Joseph F. Orseno",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Fadethenoise",
+              "jockey": "Luis Saez",
+              "trainer": "Carlos A. David",
+              "morningLine": "6/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Raydar Control",
+              "jockey": "Javier Castellano",
+              "trainer": "Steve Klesaris",
+              "morningLine": "2/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Bold N Breezy",
+              "jockey": "Julio E. Felix",
+              "trainer": "Andy P. Williams",
+              "morningLine": "30/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 8,
+          "postTimeET": "3:49 PM",
+          "surface": "Turf",
+          "distance": "5 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Thought Control",
+              "jockey": "Tyler Gaffalione",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "9/5",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Test Factor",
+              "jockey": "Miguel Angel Vasquez",
+              "trainer": "Carlos Luis Perez",
+              "morningLine": "9/2",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Xy Speed",
+              "jockey": "Paco Lopez",
+              "trainer": "Michael Lerman",
+              "morningLine": "12/1",
+              "scratched": true
+            },
+            {
+              "post": 4,
+              "name": "Takecareofbusiness",
+              "jockey": "Jonathan Ocasio",
+              "trainer": "Joel Santiago",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "General Bradley",
+              "jockey": "Micah J. Husbands",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "7/2",
+              "scratched": true
+            },
+            {
+              "post": 6,
+              "name": "Zakinthos",
+              "jockey": "Luis Saez",
+              "trainer": "Brian A. Lynch",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Quereme Pass",
+              "jockey": "Leonel Reyes",
+              "trainer": "Jose Francisco D'Angelo",
+              "morningLine": "4/1",
+              "scratched": true
+            },
+            {
+              "post": 8,
+              "name": "Learntodiscover",
+              "jockey": "Jose E. Morelos",
+              "trainer": "Jeff Engler",
+              "morningLine": "12/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 9,
+          "postTimeET": "4:19 PM",
+          "surface": "Dirt",
+          "distance": "6 furlongs",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Chatter",
+              "jockey": "Tyler Gaffalione",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 2,
+              "name": "Beyond Belief",
+              "jockey": "Javier Castellano",
+              "trainer": "Kelly J. Breen",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Fantastic Flame",
+              "jockey": "Diego A. Herrera",
+              "trainer": "Tareq Moubarak",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Laigina",
+              "jockey": "Keith J. Asmussen",
+              "trainer": "Patrick L. Biancone",
+              "morningLine": "9/2",
+              "scratched": true
+            },
+            {
+              "post": 5,
+              "name": "Atarah",
+              "jockey": "Micah J. Husbands",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "15/1",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Yellow Feathers",
+              "jockey": "Scott Spieth",
+              "trainer": "Aldana Spieth",
+              "morningLine": "30/1",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Bombacha Veloz",
+              "jockey": "Marcos Meneses",
+              "trainer": "Amador Merei Sanchez",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Kerry's Kiss",
+              "jockey": "Edwin Gonzalez",
+              "trainer": "Saffie A. Joseph, Jr.",
+              "morningLine": "6/5",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "She's a Gamer",
+              "jockey": "Paco Lopez",
+              "trainer": "Kelly J. Breen",
+              "morningLine": "5/1",
+              "scratched": false
+            }
+          ]
+        },
+        {
+          "race": 10,
+          "postTimeET": "4:49 PM",
+          "surface": "Turf",
+          "distance": "1 Mile",
+          "horses": [
+            {
+              "post": 1,
+              "name": "Miel Et Citron",
+              "jockey": "Julio E. Felix",
+              "trainer": "Douglas J. Seyler",
+              "morningLine": "20/1",
+              "scratched": true
+            },
+            {
+              "post": 2,
+              "name": "Ghosts Lil Secret",
+              "jockey": "Miguel Angel Vasquez",
+              "trainer": "Debra Donaldson",
+              "morningLine": "12/1",
+              "scratched": false
+            },
+            {
+              "post": 3,
+              "name": "Friendship Sloop",
+              "jockey": "John R. Velazquez",
+              "trainer": "Michael R. Matz",
+              "morningLine": "7/2",
+              "scratched": false
+            },
+            {
+              "post": 4,
+              "name": "Falina Blue",
+              "jockey": "Marcos Meneses",
+              "trainer": "Angel M. Rodriguez",
+              "morningLine": "20/1",
+              "scratched": false
+            },
+            {
+              "post": 5,
+              "name": "Portixol",
+              "jockey": "Tyler Gaffalione",
+              "trainer": "Miguel Clement",
+              "morningLine": "5/2",
+              "scratched": false
+            },
+            {
+              "post": 6,
+              "name": "Jackie Blue",
+              "jockey": "Diego A. Herrera",
+              "trainer": "Mark E. Casse",
+              "morningLine": "9/2",
+              "scratched": false
+            },
+            {
+              "post": 7,
+              "name": "Outer Harbor",
+              "jockey": "Javier Castellano",
+              "trainer": "George Weaver",
+              "morningLine": "8/1",
+              "scratched": false
+            },
+            {
+              "post": 8,
+              "name": "Pan Pan",
+              "jockey": "Luis Saez",
+              "trainer": "Carlos A. David",
+              "morningLine": "3/1",
+              "scratched": false
+            },
+            {
+              "post": 9,
+              "name": "I Love Ines",
+              "jockey": "Carlos Martinez",
+              "trainer": "Angel M. Rodriguez",
+              "morningLine": "15/1",
+              "scratched": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -52,7 +52,8 @@ const CANDIDATE_TRACKS = [
 // ---------- small helpers ----------
 function decodeEntities(s) {
   return String(s == null ? '' : s)
-    .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&lt;/gi, '<')
+    .replace(/&nbsp;/gi, ' ').replace(/&middot;/gi, '·').replace(/&rsaquo;/gi, '›')
+    .replace(/&amp;/gi, '&').replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&#0?39;|&apos;/gi, "'")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
@@ -261,6 +262,12 @@ function parseHeels(html, track, date) {
     if (/^Racecard$/i.test(line)) { mode = 'card'; continue; }
     if (line.startsWith('|')) {
       const cells = line.split('|').slice(1, -1).map(c => c.trim());
+      // Card-only pages (results not yet posted on heelsdown, seen
+      // 2026-12-31) omit the Result/Racecard headings entirely; the table
+      // header row itself identifies the table. Without this the whole
+      // card parsed as zero races and the day held.
+      if (/^pos$/i.test(cells[0] || '') && /horse/i.test(cells[2] || '')) { mode = 'result'; continue; }
+      if (/^#$/.test(cells[0] || '') && /^horse$/i.test(cells[1] || '')) { mode = 'card'; continue; }
       if (mode === 'result' && cells.length >= 3 && /^\d+$/.test(cells[0])) {
         const post = postValue(cells[1]);
         if (post != null) cur.result.push({ pos: +cells[0], post, name: normName(cells[2]) });
@@ -398,9 +405,13 @@ function assembleTrack(track, date, hrnRaces, heelsRaces, errors) {
       e.scratched = !ranPosts.has(String(e.post)) &&
         !(accounted.has(String(e.post).replace(/A$/, '')) && !String(e.post).endsWith('A'));
     }
-    // Cross-check scratches vs heelsdown blank-# rows.
+    // Cross-check scratches vs heelsdown blank-# rows — only once heelsdown
+    // has posted the result: on a card-only page scratched horses still
+    // carry their program number, so blank-# is not yet meaningful
+    // (2026-12-31). Equibase fallback sets scratchedNames null likewise.
     const ourScr = new Set(h.entries.filter(e => e.scratched && !String(e.post).endsWith('A')).map(e => nameKey(e.name)));
-    const hdScr = hd.scratchedNames ? new Set(hd.scratchedNames.map(nameKey)) : null;
+    const hdScr = (hd.scratchedNames && hd.result && hd.result.length)
+      ? new Set(hd.scratchedNames.map(nameKey)) : null;
     if (hdScr && (ourScr.size !== hdScr.size || [...ourScr].some(k => !hdScr.has(k)))) {
       errors.push(`${track} R${raceNo}: scratch mismatch HRN-derived ${ourScr.size} vs heelsdown ${hdScr.size}`);
     }
@@ -636,6 +647,21 @@ async function fetchCaptions(videoId, fetchFn, runner) {
   return { captions, durationSeconds, language: en.languageCode, kind: en.kind || 'manual', via: 'timedtext' };
 }
 
+// Track inclusion from caption evidence. Strong clusters (>=4 distinct
+// entered names in one window) are primary; track-name mentions corroborate.
+// Small-field tracks (Gulfstream 2026-12-31: 5-8 runners, 4 strong races,
+// 2 garbled name mentions, but 8/10 races with >=3-name clusters in
+// broadcast sequence) must not be excluded for field size alone: a majority
+// of the card clustering at >=3 names is proof the track aired. A track
+// that did not air shows ~0 clusters (Fair Grounds same day: 0).
+function trackIncluded(p) {
+  const moderate = p.clusters.filter(c => c.window && c.window.distinct >= 3).length;
+  p.moderateRaces = moderate;
+  if (p.strongRaces < 3) return false;
+  return p.trackMentions >= 3 || p.strongRaces >= 6 ||
+    moderate >= Math.max(4, Math.ceil(p.hrnRaces.length * 0.6));
+}
+
 // Main: fetchShow(date, videoId, title, opts{fetchText}) -> {initial, post, index, report}
 async function fetchShow(date, videoId, title, opts) {
   opts = opts || {};
@@ -666,15 +692,11 @@ async function fetchShow(date, videoId, title, opts) {
       r.entries.filter(e => true).map(e => e.name)));
     p.strongRaces = p.clusters.filter(c => c.window && c.window.distinct >= 4).length;
   }
-  // Inclusion: caption-proved. Strong per-race name clusters are the primary
-  // evidence; track-name mentions corroborate. A track with >=6 strong races
-  // is included even if auto-captions garble its name beyond recognition.
-  const included = probed.filter(p => p.strongRaces >= 3 &&
-    (p.trackMentions >= 3 || p.strongRaces >= 6));
+  const included = probed.filter(trackIncluded);
   const report = { date, videoId, durationSeconds,
     probed: probed.map(p => ({ track: p.cand.track, races: p.hrnRaces.length,
-      strongRaces: p.strongRaces, trackMentions: p.trackMentions,
-      included: included.includes(p) })) };
+      strongRaces: p.strongRaces, moderateRaces: p.moderateRaces,
+      trackMentions: p.trackMentions, included: included.includes(p) })) };
   if (!included.length) {
     throw new FetchHold('no track proved by captions for ' + date + ': ' +
       report.probed.map(p => `${p.track} strong=${p.strongRaces} mentions=${p.trackMentions}`).join(', '));
@@ -684,7 +706,24 @@ async function fetchShow(date, videoId, title, opts) {
     try {
       const heelsHtml = await get(`https://heelsdownmag.com/racing/${date}/${p.cand.heels}/`);
       p.heelsRaces = parseHeels(heelsHtml, p.cand.track, date);
-      p.crossCheck = 'heelsdown';
+      if (p.heelsRaces.some(r => r.result.length)) {
+        p.crossCheck = 'heelsdown';
+      } else {
+        // Card-only heelsdown page: entries/post-time cross-check only,
+        // scratch/finish cross-check skipped — same level as the Equibase
+        // fallback below, and flagged, never silent.
+        p.crossCheck = 'heelsdown-card-only';
+        warnings.push(`${p.cand.track}: heelsdown results not posted yet (card only); entries/post-time cross-check used, scratch/finish cross-check skipped`);
+        p.heelsRaces.forEach((hd, i) => {
+          const hrn = p.hrnRaces[i];
+          if (!hrn) return;
+          const hdKeys = new Set(hd.card.map(c => String(c.post) + '|' + nameKey(c.name)));
+          const hrnKeys = new Set(hrn.entries.map(e => String(e.post) + '|' + nameKey(e.name)));
+          if (hdKeys.size !== hrnKeys.size || [...hdKeys].some(k => !hrnKeys.has(k))) {
+            errors.push(`${p.cand.track} R${i + 1}: entry posts/names mismatch HRN ${hrnKeys.size} vs heelsdown card ${hdKeys.size}`);
+          }
+        });
+      }
     } catch (heelsErr) {
       try {
         const eqHtml = await get(equibaseUrl(p.cand, date));
@@ -712,7 +751,8 @@ async function fetchShow(date, videoId, title, opts) {
   const showRaces = []; // {track, raceData, cluster}
   for (const p of included) {
     const assembled = assembleTrack(p.cand.track, date, p.hrnRaces, p.heelsRaces, errors);
-    const strongIdx = assembled.map((r, i) => p.clusters[i].window && p.clusters[i].window.distinct >= 4 ? i : -1)
+    // Broadcast window from >=3-name clusters (small fields rarely reach 4).
+    const strongIdx = assembled.map((r, i) => p.clusters[i].window && p.clusters[i].window.distinct >= 3 ? i : -1)
       .filter(i => i >= 0);
     const first = Math.min(...strongIdx), last = Math.max(...strongIdx);
     assembled.forEach((r, i) => {
@@ -731,11 +771,11 @@ async function fetchShow(date, videoId, title, opts) {
   let prevSeek = -120;
   for (const sr of showRaces) {
     const w = sr.cluster.window;
-    if (w && w.distinct >= 4) {
+    if (w && w.distinct >= 3) {
       sr.callStart = w.start; sr.callEnd = w.end;
       sr.seek = Math.max(prevSeek + 60, Math.round(w.start - 240));
       sr.reveal = Math.round(w.end + 120);
-      sr.confidence = w.distinct >= 7 ? 'high' : 'medium';
+      sr.confidence = w.distinct >= 7 ? 'high' : (w.distinct >= 4 ? 'medium' : 'low');
       sr.basis = 'caption';
     } else {
       sr.seek = null; sr.reveal = null; sr.confidence = 'low'; sr.basis = 'anchor-estimate';
@@ -821,4 +861,4 @@ if (require.main === module) {
 
 module.exports = { fetchShow, fetchCaptions, captionsViaYtDlp, ytDlpArgs, YTDLP_CLIENTS, parseHrn, parseHeels, parseEquibase, equibaseUrl, htmlToLines,
   extractCaptionTracks, parseJson3Captions, raceCluster, densestWindow,
-  assembleTrack, FetchHold, CANDIDATE_TRACKS, normName, postMinutes };
+  assembleTrack, FetchHold, CANDIDATE_TRACKS, normName, postMinutes, trackIncluded };
