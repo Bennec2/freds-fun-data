@@ -95,6 +95,25 @@ a{color:#9fd8ae}
 .boardtable .post{min-height:24px;height:24px;min-width:26px}
 #panel.boardmode header{padding-top:6px}#panel.boardmode header img{width:44px;height:44px}
 #panel.boardmode .bar{margin:6px 0}#panel.boardmode>button{min-height:40px;padding:8px}#panel.boardmode .bar button{min-height:38px;padding:7px 10px}
+/* v2.7.2: footer reserved in flex layout, never overlaying horses */
+#panel.boardmode{padding:8px}
+#panel.boardmode header{padding:4px 0 4px;margin:-8px 0 0}
+#panel.boardmode header img{width:38px;height:38px}
+#panel.boardmode .wagerbtns button{padding:5px 9px;min-height:34px;font-size:15px}
+#panel.boardmode .balcard{padding:3px 12px}#panel.boardmode .balcard b{font-size:21px}
+#panel.boardmode .racetitle h2{font-size:23px;margin:2px auto 2px 0}
+#panel.boardmode .exactaBtn,#panel.boardmode .trifectaBtn{padding:7px 10px}
+#panel.boardmode .raceLogo{height:26px;width:104px}
+#panel.boardmode .boardwrap{flex:1 1 auto;min-height:0}
+#panel.boardmode .placebar,#panel.boardmode .seeBtn,#panel.boardmode .boardfoot,#panel.boardmode .placedchips{flex:0 0 auto}
+#panel.boardmode .placebar button{padding:9px!important;font-size:18px!important}
+#panel.boardmode .seeBtn{padding:8px;margin-top:6px}
+#panel.boardmode .boardfoot{margin:6px 0 0}#panel.boardmode .boardfoot button{min-height:36px;padding:6px 10px}
+.boardtable{line-height:1.05}.boardtable th{padding:2px 4px}
+.boardtable .odds{padding-top:3px;padding-bottom:3px}
+#panel.fit1 .raceLogo{display:none}
+#panel.fit2 header img{width:30px;height:30px}#panel.fit2 .racetitle h2{font-size:19px}
+#panel.fit3 .wagergroup small{display:none}#panel.fit3 .balcard b{font-size:17px}
 .dateBig{width:100%;font-size:20px;font-weight:800;padding:14px;background:#fff;color:#101a2e}.openBets button{display:block;width:100%;text-align:left;margin-top:8px;background:#f7c948;color:#161616;border-color:#f7c948;font-weight:700}
 </style>
 <script>window.onYouTubeIframeAPIReady=function(){window.__ytApiReady=true;if(window.__ytInit)window.__ytInit();};</script>
@@ -1419,12 +1438,16 @@ a{color:#9fd8ae}
   }
   // Row scale so every horse fits one screen: bigger fields, tighter rows.
   function boardScale(count) {
+    // Sized for iPad landscape with Safari chrome (~660px panel height):
+    // header + title + logo + footer are reserved first, rows must fit
+    // the remainder. fitBoard() shrinks further if anything still clips.
     var n = Math.max(1, Number(count) || 1);
-    if (n <= 8) return { font: 16, sub: 12, pad: 7, odds: 15 };
-    if (n <= 10) return { font: 15, sub: 11, pad: 5, odds: 14 };
-    if (n <= 12) return { font: 14, sub: 10, pad: 4, odds: 13 };
-    if (n <= 14) return { font: 13, sub: 10, pad: 3, odds: 12 };
-    return { font: 12, sub: 9, pad: 2, odds: 11 };
+    if (n <= 6) return { font: 15, sub: 11, pad: 4, odds: 14 };
+    if (n <= 8) return { font: 14, sub: 10, pad: 3, odds: 13 };
+    if (n <= 10) return { font: 13, sub: 10, pad: 2, odds: 12 };
+    if (n <= 12) return { font: 12, sub: 9, pad: 1, odds: 11 };
+    if (n <= 14) return { font: 11, sub: 9, pad: 1, odds: 11 };
+    return { font: 10, sub: 8, pad: 0, odds: 10 };
   }
   var QUICK_BET_STAKE = 10;
   var SESSION_GOAL = 500;
@@ -1833,15 +1856,36 @@ function render(){
           '<td><span class="hname">'+esc(horse.name)+'</span>'+(favs.indexOf(horse.post)>=0?' ⭐ Favourite':'')+(horse.scratched?' · Scratched':'')+'<div class="hsub">'+esc(horse.jockey||'')+(horse.trainer?' · '+esc(horse.trainer):'')+'</div></td>'+cells+'</tr>';
       }).join('')+'</table></div>';
       h+=placeBarHtml(r);
-      if(!locked)h+='<button class="gold" data-act="seeResults" style="width:100%;font-size:18px">See results</button>';
-      else if(lastResults[r.key])h+='<button class="gold" data-act="showResults" style="width:100%">See results</button>';
+      if(!locked)h+='<button class="gold seeBtn" data-act="seeResults" style="width:100%;font-size:18px">See results</button>';
+      else if(lastResults[r.key])h+='<button class="gold seeBtn" data-act="showResults" style="width:100%">See results</button>';
     }
     var next=C.nextRaceAfter(d.races,r.key,state.settled);
-    h+='<div class="'+(view.name==='results'?'resultNav':'bar')+'">'+(next?'<button class="green" data-act="next" data-key="'+esc(next.key)+'">Next race → '+esc(next.track)+' R'+next.race+'</button>':'<button disabled>No races left</button>')+
+    h+='<div class="'+(view.name==='results'?'resultNav':'bar boardfoot')+'">'+(next?'<button class="green" data-act="next" data-key="'+esc(next.key)+'">Next race → '+esc(next.track)+' R'+next.race+'</button>':'<button disabled>No races left</button>')+
        '<button data-act="races">Select race</button></div>';
   }
-  p.className=(view.name==='board'?'boardmode':''); p.innerHTML=h; bind();
+  p.className=(view.name==='board'?'boardmode':''); p.innerHTML=h; bind(); fitBoard();
 }
+
+function fitBoard(){
+  var p=document.getElementById('panel');
+  if(!p||p.className.indexOf('boardmode')<0)return;
+  var wrap=p.querySelector('.boardwrap'),table=p.querySelector('.boardtable');
+  if(!wrap||!table)return;
+  var rows=table.querySelectorAll('tr'); if(!rows.length)return;
+  var font=parseFloat(table.style.getPropertyValue('--rfont'))||14;
+  var sub=parseFloat(table.style.getPropertyValue('--rsub'))||10;
+  var pad=parseFloat(table.style.getPropertyValue('--rpad'))||3;
+  var odds=parseFloat(table.style.getPropertyValue('--rodds'))||13;
+  for(var level=0;level<8;level++){
+    var last=rows[rows.length-1].getBoundingClientRect();
+    if(last.bottom<=wrap.getBoundingClientRect().bottom+1)break;
+    if(level<3)p.classList.add('fit'+(level+1));
+    font=Math.max(9,font-1);sub=Math.max(7,sub-1);pad=Math.max(0,pad-1);odds=Math.max(9,odds-1);
+    table.style.setProperty('--rfont',font+'px');table.style.setProperty('--rsub',sub+'px');
+    table.style.setProperty('--rpad',pad+'px');table.style.setProperty('--rodds',odds+'px');
+  }
+}
+window.__fitBoard=fitBoard;
 function openRace(key){
   var r=raceByKey(key);
   if(!r){ var date=String(key).split('|')[0];
