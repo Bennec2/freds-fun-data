@@ -88,15 +88,17 @@ a{color:#9fd8ae}
 #panel.boardmode{overflow:hidden;display:flex;flex-direction:column}
 #panel.boardmode .boardwrap{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 #panel.boardmode .boardwrap table{flex:1}
-#panel.boardmode #slip{max-height:32%;overflow-y:auto;flex:0 0 auto}
+#panel.boardmode .placebar,#panel.boardmode .placedchips{flex:0 0 auto}
 .boardtable td{padding-top:var(--rpad,5px);padding-bottom:var(--rpad,5px)}
 .boardtable .hname{font-size:var(--rfont,15px)}.boardtable .hsub{font-size:var(--rsub,11px)}
 .boardtable .odds{font-size:var(--rodds,14px);padding-top:5px;padding-bottom:5px;min-height:0}
 .boardtable .post{min-height:24px;height:24px;min-width:26px}
 #panel.boardmode header{padding-top:6px}#panel.boardmode header img{width:44px;height:44px}
-#panel.boardmode .bar{margin:6px 0}#panel.boardmode #slip{padding:8px 10px;margin:6px 0;max-height:20%}#panel.boardmode #slip h3{font-size:15px;margin:0 0 2px}#panel.boardmode #slip .row{padding:3px 0}#panel.boardmode #slip .grp{margin-top:2px}#panel.boardmode #slip .small{display:none}#panel.boardmode>button{min-height:40px;padding:8px}#panel.boardmode .bar button{min-height:38px;padding:7px 10px}
+#panel.boardmode .bar{margin:6px 0}#panel.boardmode>button{min-height:40px;padding:8px}#panel.boardmode .bar button{min-height:38px;padding:7px 10px}
 .dateBig{width:100%;font-size:20px;font-weight:800;padding:14px;background:#fff;color:#101a2e}.openBets button{display:block;width:100%;text-align:left;margin-top:8px;background:#f7c948;color:#161616;border-color:#f7c948;font-weight:700}
 </style>
+<script>window.onYouTubeIframeAPIReady=function(){window.__ytApiReady=true;if(window.__ytInit)window.__ytInit();};</script>
+<script src="https://www.youtube.com/iframe_api"></script>
 </head>
 <body>
 <div id="rotate"><div><div class="big">🔄</div><h1>Turn your tablet sideways</h1><p>Plays in landscape — video left, betting right.</p></div></div>
@@ -632,7 +634,7 @@ a{color:#9fd8ae}
       } else b.stake = stake;
       return { ok: true, bet: b };
     }
-    return { ok: false, error: 'Bet not found on slip.' };
+    return { ok: false, error: 'Bet not found.' };
   }
   function cancelSlipItem(state, id) {
     for (var i = 0; i < state.slip.length; i++) {
@@ -644,12 +646,12 @@ a{color:#9fd8ae}
     return { ok: false };
   }
   function placeSlip(state) {
-    if (!state.slip.length) return { ok: false, error: 'Slip is empty.' };
+    if (!state.slip.length) return { ok: false, error: 'Tap odds to bet first.' };
     var total = slipTotal(state);
-    if (total > state.balance) return { ok: false, error: 'Not enough money for that slip (' + moneyLabel(total) + ').' };
+    if (total > state.balance) return { ok: false, error: 'Not enough money for those bets (' + moneyLabel(total) + ').' };
     for (var i = 0; i < state.slip.length; i++) {
       if (isBettingLocked(state, state.slip[i].raceKey)) {
-        return { ok: false, error: 'Result already shown for ' + state.slip[i].raceLabel + ' — remove that bet.' };
+        return { ok: false, error: 'Result already shown for ' + state.slip[i].raceLabel + ' — unselect that bet.' };
       }
     }
     if (!state.stats || typeof state.stats !== 'object') {
@@ -1656,10 +1658,40 @@ function pts(n){return C.moneyLabel(n);}
 function options(){ var o=C.raceDateOptions(today,catalog); return o.length?o:catalog.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,1).map(function(d){return{date:d.date,videoId:d.videoId,label:C.raceDateLabel(d.date)};}); }
 var currentDate=(options()[0]||{date:'2026-12-27'}).date;
 function day(){return days[currentDate];}
-function setVideo(videoId,start){
-  var src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?rel=0&playsinline=1'+(start?'&start='+Math.floor(start)+'&autoplay=1':'');
-  var f=document.getElementById('yt'); if(f.getAttribute('src')!==src)f.setAttribute('src',src);
+var ytPlayer=null, ytReady=false, ytPending=null;
+window.__ytInit=function(){
+  if(ytPlayer||!window.YT||!YT.Player)return;
+  ytPlayer=new YT.Player('yt',{events:{onReady:function(){ytReady=true; if(ytPending){var q=ytPending;ytPending=null;setVideo(q[0],q[1],q[2]);}}}});
+};
+if(window.__ytApiReady)window.__ytInit();
+function setVideo(videoId,start,autoplay){
   document.getElementById('videoLabel').textContent="America's Day at the Races — "+C.raceDateLabel(currentDate);
+  var f=document.getElementById('yt');
+  if(ytReady&&ytPlayer&&ytPlayer.loadVideoById){
+    if(autoplay){
+      // Called from the race tap (user gesture): load at the race and
+      // play. Try with sound; if iOS blocks it, play muted then unmute.
+      ytPlayer.loadVideoById({videoId:videoId,startSeconds:Math.floor(start||0)});
+      try{ytPlayer.unMute();}catch(e){}
+      ytPlayer.playVideo();
+      setTimeout(function(){
+        try{
+          if(ytPlayer.getPlayerState&&ytPlayer.getPlayerState()!==1){
+            ytPlayer.mute(); ytPlayer.playVideo();
+            setTimeout(function(){try{ytPlayer.unMute();}catch(e){}},1200);
+          }
+        }catch(e){}
+      },700);
+    } else if(ytPlayer.cueVideoById){
+      ytPlayer.cueVideoById({videoId:videoId,startSeconds:Math.floor(start||0)});
+    }
+    return;
+  }
+  // API not ready yet: set embed src (enablejsapi so API can take over)
+  // and queue the request for onReady.
+  ytPending=[videoId,start,autoplay];
+  var src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(start?'&start='+Math.floor(start):'')+(autoplay?'&autoplay=1&mute=1':'');
+  if(f.getAttribute('src')!==src)f.setAttribute('src',src);
 }
 function raceByKey(k){var d=day();return d?d.races.filter(function(r){return r.key===k;})[0]:null;}
 function likedShows(){try{return JSON.parse(localStorage.getItem(LS_LIKE)||'{}')||{};}catch(e){return {};}}
@@ -1719,29 +1751,19 @@ function matrixHtml(r){
   }).join('')+'</div>';
   var combos=C.permutationCount(C.normalizeBoxHorses(sel).length,k), per=stake; matrixStake[kind]=per;
     h+='<div class="bar"><span>'+C.normalizeBoxHorses(sel).length+' horses · '+combos+' combinations × '+pts(per)+'</span><b>Total '+pts(combos*per)+'</b></div>';
-  h+='<button class="gold" data-act="'+(kind==='exacta'?'exAdd':'triAdd')+'" style="width:100%" '+(combos?'':'disabled')+'>Add '+(kind==='exacta'?'Exacta':'Trifecta')+' to slip</button></div>';
+  h+='<button class="gold" data-act="'+(kind==='exacta'?'exAdd':'triAdd')+'" style="width:100%" '+(combos?'':'disabled')+'>Add '+(kind==='exacta'?'Exacta':'Trifecta')+' · Total '+pts(combos*per)+'</button></div>';
   return h;
 }
-function slipHtml(){
-  var mine=state.slip, placed=state.bets;
-  if(!mine.length&&!placed.length)return '';
-  var h='<div id="slip">'+(mine.length?'<h3>Betting slip</h3>':'');
-  C.slipGroups(mine).groups.forEach(function(g){
-    h+='<div class="grp"><b>'+esc(g.title)+'</b></div>';
-    g.bets.forEach(function(b){
-      var est=C.slipReturnEstimate(b);
-      h+='<div class="row"><span>'+esc(C.betLabel(b))+'<br><span class="small">'+esc(b.raceLabel)+'</span></span><span class="num"><b>'+pts(b.stake)+'</b></span><span class="num">'+(est!=null?'→ ~'+pts(est)+' est.':'')+'</span><button data-act="cancelSlip" data-id="'+b.id+'" aria-label="Remove">✕</button></div>';
-    });
-  });
-  if(mine.length)h+='<div class="row"><b>Total wagered</b><span class="num"><b>'+pts(C.slipTotal(state))+'</b></span><span></span><span></span></div><button class="gold" data-act="place" style="width:100%;font-size:19px">'+C.placeBetLabel(mine.length,C.slipTotal(state))+'</button>';
+function placeBarHtml(r){
+  var h='';
+  if(state.slip.length)h+='<div class="placebar"><button class="gold" data-act="place" style="width:100%;font-size:20px;padding:14px">'+C.placeBetLabel(state.slip.length,C.slipTotal(state))+'</button></div>';
+  var placed=state.bets.filter(function(b){return !r||b.raceKey===r.key;});
   if(placed.length){
-    h+='<h3 style="margin-top:14px">Placed bets</h3>';
-    C.slipGroups(placed).groups.forEach(function(g){
-      h+='<div class="grp"><b>'+esc(g.title)+'</b></div>';
-      g.bets.forEach(function(b){var est=C.slipReturnEstimate(b);h+='<div class="row"><span>'+esc(C.betLabel(b))+'<br><span class="small">'+esc(b.raceLabel)+'</span></span><span class="num"><b>'+pts(b.stake)+'</b></span><span class="num">'+(est!=null?'→ ~'+pts(est)+' est.':'')+'</span><button data-act="cancelPlaced" data-id="'+b.id+'">Cancel</button></div>';});
-    });
+    h+='<div class="placedchips"><span class="plabel">Placed:</span>'+placed.map(function(b){
+      return '<button class="placedchip" data-act="cancelPlaced" data-id="'+b.id+'" title="Cancel for a refund">✓ '+esc(C.betLabel(b))+' · '+pts(b.stake)+' ✕</button>';
+    }).join('')+'</div>';
   }
-  return h+'</div>';
+  return h;
 }
 function render(){
   save();
@@ -1805,12 +1827,12 @@ function render(){
         var cells=['Win','Place','Show'].map(function(type){
           var on=state.slip.some(function(b){return b.kind==='wps'&&b.raceKey===r.key&&String(b.horse)===String(horse.post)&&b.type===type;});
           var pl=state.bets.some(function(b){return b.kind==='wps'&&b.raceKey===r.key&&String(b.horse)===String(horse.post)&&b.type===type;});
-          return '<td><button class="odds'+(on?' on':'')+(pl?' placed':'')+'" data-act="cell" data-post="'+esc(horse.post)+'" data-type="'+type+'" '+(horse.scratched||locked?'disabled':'')+'>'+(horse.scratched?'Scr':estLabel(odds,type))+(on?' ✓':'')+'</button></td>';
+          return '<td><button class="odds'+(on?' on':'')+(pl?' placed':'')+'" data-act="cell" data-post="'+esc(horse.post)+'" data-type="'+type+'" '+(horse.scratched||locked?'disabled':'')+'>'+(horse.scratched?'Scr':estLabel(odds,type))+(on?' ✓':pl?' ✓':'')+'</button></td>';
         }).join('');
         return '<tr class="'+(favs.indexOf(horse.post)>=0?'fav':'')+(horse.scratched?' scr':'')+'"><td><span class="post" style="background:'+saddle[0]+';color:'+saddle[1]+'">'+esc(horse.post)+'</span></td>'+
           '<td><span class="hname">'+esc(horse.name)+'</span>'+(favs.indexOf(horse.post)>=0?' ⭐ Favourite':'')+(horse.scratched?' · Scratched':'')+'<div class="hsub">'+esc(horse.jockey||'')+(horse.trainer?' · '+esc(horse.trainer):'')+'</div></td>'+cells+'</tr>';
       }).join('')+'</table></div>';
-      if(!locked||state.slip.length||state.bets.length)h+=slipHtml();
+      h+=placeBarHtml(r);
       if(!locked)h+='<button class="gold" data-act="seeResults" style="width:100%;font-size:18px">See results</button>';
       else if(lastResults[r.key])h+='<button class="gold" data-act="showResults" style="width:100%">See results</button>';
     }
@@ -1828,7 +1850,7 @@ function openRace(key){
   }
   if(!r)return;
   view={name:'board',track:r.track,raceKey:key}; toast=''; morePayouts=false; matrixKind=null; matrixSel={exacta:[],trifecta:[]};
-  setVideo(day().videoId,r.seekSeconds); render();
+  setVideo(day().videoId,r.seekSeconds,true); render();
   document.getElementById('panel').scrollTop=0;
 }
 function bind(){
@@ -1846,13 +1868,18 @@ function bind(){
       else if(act==='stake'){stake=+el.getAttribute('data-s');matrixStake={exacta:stake,trifecta:stake};}
       else if(act==='cell'&&r){
         var post=el.getAttribute('data-post'); var horse=r.horses.filter(function(x){return String(x.post)===post;})[0];
+        var onSel=state.slip.some(function(b){return b.kind==='wps'&&b.raceKey===r.key&&String(b.horse)===String(horse.post)&&b.type===el.getAttribute('data-type');});
+        var placedBet=!onSel&&state.bets.filter(function(b){return b.kind==='wps'&&b.raceKey===r.key&&String(b.horse)===String(horse.post)&&b.type===el.getAttribute('data-type');})[0];
+        if(placedBet){var bc=C.cancelPlacedBet(state,placedBet.id);toast=bc.ok?('Cancelled — '+pts(bc.refunded)+' refunded.'):'Bet not found.';}
+        else{
         var res=C.toggleWpsSlip(state,{kind:'wps',type:el.getAttribute('data-type'),horse:horse.post,stake:stake,lockedOdds:C.horseWinOdds(horse),raceKey:r.key,raceLabel:r.track+' R'+r.race+' · '+C.raceDateLabel(currentDate)},r);
-        toast=res.ok?(res.action==='removed'?'Removed from slip.':'Added to slip — tap again to unselect.'):res.error;
+        toast=res.ok?(res.action==='removed'?'Unselected.':'Selected — tap again to unselect.'):res.error;
+        }
       }
       else if(act==='quick'&&r){
         var q=C.quickBets(r.horses)[+el.getAttribute('data-i')];
         var res2=C.toggleWpsSlip(state,{kind:'wps',type:q.type,horse:q.horse,stake:q.stake,lockedOdds:q.odds,raceKey:r.key,raceLabel:r.track+' R'+r.race+' · '+C.raceDateLabel(currentDate)},r);
-        toast=res2.ok?(res2.action==='removed'?'Quick bet removed from slip.':'Quick bet on your slip — see Betting slip above.'):res2.error;
+        toast=res2.ok?(res2.action==='removed'?'Quick bet unselected.':'Quick bet selected.'):res2.error;
       }
       else if(act==='exacta'||act==='trifecta'){matrixKind=(matrixKind===act?null:act);}
       else if((act==='exPick'||act==='triPick')&&r){
@@ -1867,10 +1894,10 @@ function bind(){
         var horses=C.normalizeBoxHorses(matrixSel[ak]);
         var combos=C.permutationCount(horses.length,akk);
         var mres=C.addToSlip(state,{kind:ak,horses:horses,combos:combos,stakePerCombo:matrixStake[ak],stake:combos*matrixStake[ak],raceKey:r.key,raceLabel:r.track+' R'+r.race+' · '+C.raceDateLabel(currentDate)},r);
-        toast=mres.ok?(C.betLabel(mres.bet)+' on your slip ('+combos+' combinations, '+pts(combos*matrixStake[ak])+').'):mres.error;
+        toast=mres.ok?(C.betLabel(mres.bet)+' selected ('+combos+' combinations, '+pts(combos*matrixStake[ak])+').'):mres.error;
         if(mres.ok){matrixSel[ak]=[];matrixKind=null;}
       }
-      else if(act==='cancelSlip'){C.cancelSlipItem(state,el.getAttribute('data-id'));toast='Removed from slip.';}
+      else if(act==='cancelSlip'){C.cancelSlipItem(state,el.getAttribute('data-id'));toast='Unselected.';}
       else if(act==='cancelPlaced'){var c=C.cancelPlacedBet(state,el.getAttribute('data-id'));toast=c.ok?('Cancelled — '+pts(c.refunded)+' refunded.'):'Bet not found.';}
       else if(act==='place'){var pr=C.placeSlip(state);toast=pr.ok?('Placed '+pr.placed+' bet(s) — good luck! 🍀'):pr.error;}
       else if(act==='spot'){var sp=C.claimSpot(state,today);toast=sp.ok?'Fred spots you $100.':'Spot already claimed today.';}
@@ -1883,7 +1910,7 @@ function bind(){
         lastResults[r.key]={model:C.resultsCardModel(r.result,out.detail,out.net),net:out.net};
         try{localStorage.setItem(LS_RES,JSON.stringify(lastResults));}catch(e){}
         view.name='results'; toast=''; morePayouts=false;
-        if(r.result.resultRevealSeconds)setVideo(day().videoId,r.result.resultRevealSeconds);
+        if(r.result.resultRevealSeconds)setVideo(day().videoId,r.result.resultRevealSeconds,true);
       }
       else if(act==='showResults'){view.name='results';}
       render();
