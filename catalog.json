@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T14:54:22.848Z",
+  "generatedAt": "2027-01-02T14:48:25.250Z",
   "freeWindowDays": 14,
   "days": [
     {
@@ -172,6 +172,16 @@
       "sha256": "287827acd0c5a67baab9d1f470e2856d914b6da2c6fea2c28c68c7472090c380",
       "bytes": 56736,
       "file": "days/2026-12-31.json"
+    },
+    {
+      "date": "2027-01-01",
+      "videoId": "bMQmkjJZ3Sw",
+      "fullData": true,
+      "races": 28,
+      "tracks": 3,
+      "sha256": "f60da06ba6f2225cb21c88e5443d6d7fe86b42a02645b5ff126ccc241d61f2ae",
+      "bytes": 77913,
+      "file": "days/2027-01-01.json"
     }
   ]
 }

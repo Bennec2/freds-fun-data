@@ -1,0 +1,287 @@
+{
+  "videoId": "bMQmkjJZ3Sw",
+  "title": "America's Day at the Races - Friday, January 1, 2027",
+  "durationSeconds": 24001,
+  "races": [
+    {
+      "track": "Belmont Park",
+      "race": 1,
+      "postTimeET": "11:40 AM",
+      "seekSeconds": 463,
+      "seekTimestamp": "0:07:43",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 0:11:43-0:15:36. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 2,
+      "postTimeET": "12:10 PM",
+      "seekSeconds": 2168,
+      "seekTimestamp": "0:36:08",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 0:40:08-0:43:39. Seek a few minutes before the call."
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 1,
+      "postTimeET": "12:20 PM",
+      "seekSeconds": 2845,
+      "seekTimestamp": "0:47:25",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 0:51:25-0:55:23. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 3,
+      "postTimeET": "12:39 PM",
+      "seekSeconds": 4069,
+      "seekTimestamp": "1:07:49",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 1:11:49-1:13:06. Seek a few minutes before the call."
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 2,
+      "postTimeET": "12:49 PM",
+      "seekSeconds": 4588,
+      "seekTimestamp": "1:16:28",
+      "basis": "caption",
+      "confidence": "low",
+      "note": "Dense name mentions; race call 1:20:28-1:23:53. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 4,
+      "postTimeET": "1:08 PM",
+      "seekSeconds": 5852,
+      "seekTimestamp": "1:37:32",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 1:41:32-1:43:10. Seek a few minutes before the call."
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 3,
+      "postTimeET": "1:18 PM",
+      "seekSeconds": 6421,
+      "seekTimestamp": "1:47:01",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 1:51:01-1:52:49. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 1,
+      "postTimeET": "1:30 PM",
+      "seekSeconds": 6600,
+      "seekTimestamp": "1:50:00",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 1:54:00-1:57:54. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 5,
+      "postTimeET": "1:38 PM",
+      "seekSeconds": 7230,
+      "seekTimestamp": "2:00:30",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 2:04:30-2:07:32. Seek a few minutes before the call."
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 4,
+      "postTimeET": "1:47 PM",
+      "seekSeconds": 8260,
+      "seekTimestamp": "2:17:40",
+      "basis": "caption",
+      "confidence": "low",
+      "note": "Dense name mentions; race call 2:21:40-2:23:31. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 2,
+      "postTimeET": "1:58 PM",
+      "seekSeconds": 8825,
+      "seekTimestamp": "2:27:05",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 2:31:05-2:32:03. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 6,
+      "postTimeET": "2:08 PM",
+      "seekSeconds": 9382,
+      "seekTimestamp": "2:36:22",
+      "basis": "caption",
+      "confidence": "high",
+      "note": "Dense name mentions; race call 2:40:22-2:43:51. Seek a few minutes before the call."
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 5,
+      "postTimeET": "2:17 PM",
+      "seekSeconds": 9918,
+      "seekTimestamp": "2:45:18",
+      "basis": "caption",
+      "confidence": "high",
+      "note": "Dense name mentions; race call 2:49:18-2:53:02. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 3,
+      "postTimeET": "2:28 PM",
+      "seekSeconds": 10460,
+      "seekTimestamp": "2:54:20",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 2:58:20-3:01:07. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 7,
+      "postTimeET": "2:38 PM",
+      "seekSeconds": 10800,
+      "seekTimestamp": "3:00:00",
+      "basis": "caption",
+      "confidence": "high",
+      "note": "Dense name mentions; race call 3:04:00-3:07:59. Seek a few minutes before the call."
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 6,
+      "postTimeET": "2:47 PM",
+      "seekSeconds": 11646,
+      "seekTimestamp": "3:14:06",
+      "basis": "caption",
+      "confidence": "high",
+      "note": "Dense name mentions; race call 3:18:06-3:21:55. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 4,
+      "postTimeET": "2:58 PM",
+      "seekSeconds": 12391,
+      "seekTimestamp": "3:26:31",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 3:30:31-3:32:57. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 8,
+      "postTimeET": "3:09 PM",
+      "seekSeconds": 12910,
+      "seekTimestamp": "3:35:10",
+      "basis": "caption",
+      "confidence": "high",
+      "note": "Dense name mentions; race call 3:39:10-3:43:09. Seek a few minutes before the call."
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 7,
+      "postTimeET": "3:18 PM",
+      "seekSeconds": 13460,
+      "seekTimestamp": "3:44:20",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 3:48:20-3:52:18. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 5,
+      "postTimeET": "3:28 PM",
+      "seekSeconds": 14075,
+      "seekTimestamp": "3:54:35",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 3:58:35-4:02:12. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 9,
+      "postTimeET": "3:40 PM",
+      "seekSeconds": 14900,
+      "seekTimestamp": "4:08:20",
+      "basis": "caption",
+      "confidence": "high",
+      "note": "Dense name mentions; race call 4:12:20-4:16:17. Seek a few minutes before the call."
+    },
+    {
+      "track": "Gulfstream Park",
+      "race": 8,
+      "postTimeET": "3:49 PM",
+      "seekSeconds": 15438,
+      "seekTimestamp": "4:17:18",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 4:21:18-4:24:00. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 6,
+      "postTimeET": "3:58 PM",
+      "seekSeconds": 15906,
+      "seekTimestamp": "4:25:06",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 4:29:06-4:32:19. Seek a few minutes before the call."
+    },
+    {
+      "track": "Belmont Park",
+      "race": 10,
+      "postTimeET": "4:10 PM",
+      "seekSeconds": 16764,
+      "seekTimestamp": "4:39:24",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 4:43:24-4:45:15. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 7,
+      "postTimeET": "4:28 PM",
+      "seekSeconds": 17805,
+      "seekTimestamp": "4:56:45",
+      "basis": "caption",
+      "confidence": "low",
+      "note": "Dense name mentions; race call 5:00:45-5:02:22. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 8,
+      "postTimeET": "4:58 PM",
+      "seekSeconds": 19688,
+      "seekTimestamp": "5:28:08",
+      "basis": "caption",
+      "confidence": "high",
+      "note": "Dense name mentions; race call 5:32:08-5:35:42. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 9,
+      "postTimeET": "5:26 PM",
+      "seekSeconds": 21456,
+      "seekTimestamp": "5:57:36",
+      "basis": "caption",
+      "confidence": "high",
+      "note": "Dense name mentions; race call 6:01:36-6:05:11. Seek a few minutes before the call."
+    },
+    {
+      "track": "Oaklawn Park",
+      "race": 10,
+      "postTimeET": "5:54 PM",
+      "seekSeconds": 22778,
+      "seekTimestamp": "6:19:38",
+      "basis": "caption",
+      "confidence": "medium",
+      "note": "Dense name mentions; race call 6:23:38-6:27:30. Seek a few minutes before the call."
+    }
+  ]
+}
