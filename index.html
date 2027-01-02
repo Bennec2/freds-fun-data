@@ -69,15 +69,42 @@ a{color:#9fd8ae}
 .matrix h3{margin:0 0 4px}.matrix .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:10px 0}
 .matrix .pick{min-height:52px;font-weight:800}.matrix .pick.on{background:#f7c948;color:#161616;border-color:#f7c948}
 .openBets{background:#3a2c05;border:1px solid #f7c948;border-radius:12px;padding:10px 12px;margin:10px 0}
-.openBets b{color:#f7c948}.openBets button{display:block;width:100%;text-align:left;margin-top:8px;background:#f7c948;color:#161616;border-color:#f7c948;font-weight:700}
+.openBets b{color:#f7c948}
+#splash{position:fixed;inset:0;z-index:99;background:#0b3d2e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+#splash img{width:min(70vw,520px);max-height:72vh;object-fit:contain;background:#fff;border-radius:20px;padding:10px}
+#splash div{font-size:22px}
+.wagergroup{display:flex;flex-direction:column;gap:3px}.wagergroup small{font-size:10px;letter-spacing:.16em;color:#cbbf9f;font-weight:800;text-align:center}
+.wagerbtns{display:flex;gap:5px}.wagerbtns button{background:#fff;color:#101a2e;border-color:#fff;font-weight:800;font-size:16px;padding:8px 11px;min-height:40px}
+.wagerbtns button.on{background:#ffd54a;border-color:#ffd54a}
+.balcard{margin-left:auto;background:#ffd54a;color:#111;border:3px solid #fff;border-radius:14px;padding:5px 16px;text-align:center;line-height:1.1}
+.balcard small{display:block;font-size:10px;letter-spacing:.14em;font-weight:900}.balcard b{font-size:26px}
+.picktitle{font-size:30px;font-weight:900;margin:10px 0}
+.racegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.racegrid button{background:#fff;color:#101a2e;font-size:21px;font-weight:800;padding:17px 8px}
+.racegrid .rsub{display:block;font-size:12px;color:#445}
+.racetitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.racetitle h2{margin:4px auto 4px 0;font-size:29px}
+.exactaBtn{background:#7b1fa2;border-color:#7b1fa2;color:#fff;font-weight:900;padding:12px}
+.trifectaBtn{background:#e64a19;border-color:#e64a19;color:#fff;font-weight:900;padding:12px}
+.exactaBtn.on,.trifectaBtn.on{outline:3px solid #fff}
+#panel.boardmode{overflow:hidden;display:flex;flex-direction:column}
+#panel.boardmode .boardwrap{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#panel.boardmode .boardwrap table{flex:1}
+#panel.boardmode #slip{max-height:32%;overflow-y:auto;flex:0 0 auto}
+.boardtable td{padding-top:var(--rpad,5px);padding-bottom:var(--rpad,5px)}
+.boardtable .hname{font-size:var(--rfont,15px)}.boardtable .hsub{font-size:var(--rsub,11px)}
+.boardtable .odds{font-size:var(--rodds,14px);padding-top:5px;padding-bottom:5px;min-height:0}
+.boardtable .post{min-height:24px;height:24px;min-width:26px}
+#panel.boardmode header{padding-top:6px}#panel.boardmode header img{width:44px;height:44px}
+#panel.boardmode .bar{margin:6px 0}#panel.boardmode #slip{padding:8px 10px;margin:6px 0;max-height:20%}#panel.boardmode #slip h3{font-size:15px;margin:0 0 2px}#panel.boardmode #slip .row{padding:3px 0}#panel.boardmode #slip .grp{margin-top:2px}#panel.boardmode #slip .small{display:none}#panel.boardmode>button{min-height:40px;padding:8px}#panel.boardmode .bar button{min-height:38px;padding:7px 10px}
+.dateBig{width:100%;font-size:20px;font-weight:800;padding:14px;background:#fff;color:#101a2e}.openBets button{display:block;width:100%;text-align:left;margin-top:8px;background:#f7c948;color:#161616;border-color:#f7c948;font-weight:700}
 </style>
 </head>
 <body>
-<div id="rotate"><div><div class="big">🔄</div><h1>Turn your tablet sideways</h1><p>Fred's Fun plays in landscape — video left, betting right.</p></div></div>
+<div id="rotate"><div><div class="big">🔄</div><h1>Turn your tablet sideways</h1><p>Plays in landscape — video left, betting right.</p></div></div>
+<div id="splash"><img id="splashLogo" alt=""><div>Fantasy racing · no real money</div></div>
 <div id="app">
   <div id="videoCol">
     <div id="videoWrap"><iframe id="yt" title="America's Day at the Races" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div id="videoBar"><span id="videoLabel">America's Day at the Races</span><span>Points have no cash value</span></div>
+    <div id="videoBar"><span id="videoLabel">America's Day at the Races</span><span>Fantasy dollars · no real money</span></div>
   </div>
   <main id="panel"></main>
 </div>
@@ -619,7 +646,7 @@ a{color:#9fd8ae}
   function placeSlip(state) {
     if (!state.slip.length) return { ok: false, error: 'Slip is empty.' };
     var total = slipTotal(state);
-    if (total > state.balance) return { ok: false, error: 'Not enough Fun Points for that slip (' + total + ' Fun Points).' };
+    if (total > state.balance) return { ok: false, error: 'Not enough money for that slip (' + moneyLabel(total) + ').' };
     for (var i = 0; i < state.slip.length; i++) {
       if (isBettingLocked(state, state.slip[i].raceKey)) {
         return { ok: false, error: 'Result already shown for ' + state.slip[i].raceLabel + ' — remove that bet.' };
@@ -644,7 +671,7 @@ a{color:#9fd8ae}
   function placeBet(state, bet) {
     var err = validateNewBet(state, bet, null);
     if (err) return { ok: false, error: err };
-    if (bet.stake > state.balance) return { ok: false, error: 'Not enough Fun Points for that stake.' };
+    if (bet.stake > state.balance) return { ok: false, error: 'Not enough money for that stake.' };
     bet.id = bet.id || nextId('bet');
     bet.kind = bet.kind || 'wps';
     state.balance -= bet.stake;
@@ -1375,8 +1402,28 @@ a{color:#9fd8ae}
   }
 
   // ---------- v2.5.0 engagement pack (Earl: "do all recommended") ----------
-  var POINTS_LABEL = 'Fun Points';
-  var DEFAULT_WPS_STAKE = 10;
+  var POINTS_LABEL = '$';
+  var DEFAULT_WPS_STAKE = 25;
+  var WAGER_OPTIONS = [10, 25, 50];
+  var SPLASH_MS = 2000;
+  function moneyLabel(n) {
+    var v = Number(n) || 0;
+    return (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString();
+  }
+  function placeBetLabel(count, total) {
+    if (!count) return 'Tap odds to bet';
+    return 'Place ' + count + ' bet' + (count > 1 ? 's' : '') +
+      ' \u00b7 Total ' + moneyLabel(total);
+  }
+  // Row scale so every horse fits one screen: bigger fields, tighter rows.
+  function boardScale(count) {
+    var n = Math.max(1, Number(count) || 1);
+    if (n <= 8) return { font: 16, sub: 12, pad: 7, odds: 15 };
+    if (n <= 10) return { font: 15, sub: 11, pad: 5, odds: 14 };
+    if (n <= 12) return { font: 14, sub: 10, pad: 4, odds: 13 };
+    if (n <= 14) return { font: 13, sub: 10, pad: 3, odds: 12 };
+    return { font: 12, sub: 9, pad: 2, odds: 11 };
+  }
   var QUICK_BET_STAKE = 10;
   var SESSION_GOAL = 500;
   // Quick bets: one-tap slip adds for a new fan. Favourite to Win,
@@ -1405,7 +1452,7 @@ a{color:#9fd8ae}
     }
     return out;
   }
-  // Session goal: turn the bankroll toward 500 Fun Points. Display only,
+  // Session goal: turn the bankroll toward $500. Display only,
   // no penalty for missing it; progress is simply balance vs target.
   function sessionGoal(balance) {
     var bal = typeof balance === 'number' && isFinite(balance) ? balance : 0;
@@ -1467,7 +1514,7 @@ a{color:#9fd8ae}
   function canClaimSpot(state, todayStr) {
     return !!state && parseDateString(todayStr) &&
       typeof state.balance === 'number' && isFinite(state.balance) &&
-      state.balance < DEFAULT_WPS_STAKE &&
+      state.balance < 10 &&
       !(state.bets && state.bets.length) && state.lastSpotDate !== todayStr;
   }
   function claimSpot(state, todayStr) {
@@ -1559,6 +1606,8 @@ a{color:#9fd8ae}
     LIKE_REMINDER_SNOOZE_MS: LIKE_REMINDER_SNOOZE_MS,
     shouldShowLikeReminder: shouldShowLikeReminder,
     POINTS_LABEL: POINTS_LABEL, DEFAULT_WPS_STAKE: DEFAULT_WPS_STAKE,
+    WAGER_OPTIONS: WAGER_OPTIONS, SPLASH_MS: SPLASH_MS,
+    moneyLabel: moneyLabel, placeBetLabel: placeBetLabel, boardScale: boardScale,
     QUICK_BET_STAKE: QUICK_BET_STAKE, SESSION_GOAL: SESSION_GOAL,
     quickBets: quickBets, sessionGoal: sessionGoal,
     BADGES: BADGES, deriveStats: deriveStats,
@@ -1594,7 +1643,7 @@ var grant=C.applyDailyGrant(state,today);
 var catalog=C.PREPARED_DAYS.slice();
 var days={}; D.days.forEach(function(d){days[d.date]=d;});
 var view={name:'tracks',track:null,raceKey:null};
-var menuOpen=false; var stake=10; var matrixKind=null; var matrixSel={exacta:[],trifecta:[]}; var matrixStake={exacta:5,trifecta:5}; var toast=grant.grant>0?('🔥 '+grant.streak+'-day streak · ×'+grant.multiplier.toFixed(1)+' — daily grant +'+grant.grant+' pts'):'';
+var menuOpen=false; var stake=25; var matrixKind=null; var matrixSel={exacta:[],trifecta:[]}; var matrixStake={exacta:25,trifecta:25}; var toast=grant.grant>0?('Daily grant +'+C.moneyLabel(grant.grant)+' added to your balance.'):'';
 var lastResults={}; try{lastResults=JSON.parse(localStorage.getItem(LS_RES)||'{}');}catch(e){}
 function save(){ try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){} }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -1603,12 +1652,12 @@ var TRACK_LOGOS={"Belmont Park": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA
 function trackLogo(track,cls){return TRACK_LOGOS[track]?'<img class="'+cls+'" src="'+TRACK_LOGOS[track]+'" alt="'+esc(track)+' logo">':'';}
 function estOdds(win,type){ if(win==null)return null; if(type==='Win')return win; var o=win*(type==='Place'?0.4:0.2); return Math.max(type==='Place'?0.1:0.05,Math.round(o*20)/20); }
 function estLabel(win,type){ if(win==null)return '—'; if(type==='Win')return C.oddsLabel(win); var o=estOdds(win,type); return (Math.round(o*100)/100).toString().replace(/0+$/,'').replace(/\.$/,'')+'-1'; }
-function pts(n){return Number(n).toLocaleString()+' pts';}
+function pts(n){return C.moneyLabel(n);}
 function options(){ var o=C.raceDateOptions(today,catalog); return o.length?o:catalog.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,1).map(function(d){return{date:d.date,videoId:d.videoId,label:C.raceDateLabel(d.date)};}); }
 var currentDate=(options()[0]||{date:'2026-12-27'}).date;
 function day(){return days[currentDate];}
 function setVideo(videoId,start){
-  var src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?rel=0&playsinline=1'+(start?'&start='+Math.floor(start):'');
+  var src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?rel=0&playsinline=1'+(start?'&start='+Math.floor(start)+'&autoplay=1':'');
   var f=document.getElementById('yt'); if(f.getAttribute('src')!==src)f.setAttribute('src',src);
   document.getElementById('videoLabel').textContent="America's Day at the Races — "+C.raceDateLabel(currentDate);
 }
@@ -1628,26 +1677,26 @@ function reminder(){
 }
 function header(){
   var opts=options().map(function(o){return '<option value="'+o.date+'"'+(o.date===currentDate?' selected':'')+'>'+esc(o.label)+'</option>';}).join('');
-  var logo=(document.querySelector('header img')||{}).src||window.__FF_LOGO||'';
-  var inRace=(view.name==='board'||view.name==='results');
-  var h='<header>'+(logo?'<img src="'+logo+'" alt="Fred\'s Fun">':'')+
-  '<div id="balance"><b>'+pts(state.balance)+'</b><div>🔥 '+state.streak+'-day streak</div></div>'+
+  var logo=window.__FF_LOGO||'';
+  var h='<header>'+(logo?'<img src="'+logo+'" alt="">':'')+
+  '<span class="wagergroup"><small>WAGER</small><span class="wagerbtns">'+
+  C.WAGER_OPTIONS.map(function(v){return '<button data-act="stake" data-s="'+v+'" class="'+(stake===v?'on':'')+'">'+C.moneyLabel(v)+'</button>';}).join('')+
+  '</span></span>'+
+  '<span class="balcard"><small>YOUR BALANCE</small><b>'+C.moneyLabel(state.balance)+'</b></span>'+
   '<button id="menuBtn" data-act="menu" aria-expanded="'+menuOpen+'">☰ Menu '+(menuOpen?'▴':'▾')+'</button></header>';
   if(menuOpen){
-    var stats=C.deriveStats(state);
-    h+='<div id="menuPanel"><div class="bar" style="margin:0"><label>Race date <select class="dateSel">'+opts+'</select></label><span class="small">Rolling 14 days</span></div>'+
-    '<div class="bar"><button data-act="tracks">🏇 Pick a track</button><button data-act="menu">✕ Close menu</button></div>'+
-    '<div class="muted">Goal '+pts(500)+' · '+(stats.winPct==null?'No settled bets yet.':'Win '+stats.winPct+'% · best call '+pts(stats.bestCall))+'<br>How to play: pick a track and race, tap Win / Place est. / Show est. odds to add to your slip, place bets, then See results. Place/Show odds are estimates; official payouts settle.</div></div>';
+    h+='<div id="menuPanel"><div class="bar"><button data-act="tracks">🏇 Pick a track</button><button data-act="menu">✕ Close menu</button></div>'+
+    '<div class="muted">How to play: pick a track and race, tap Win / Place / Show odds, place your bets, then See results. Place/Show odds are estimates; official payouts settle.</div></div>';
   }
-  if(!inRace&&!menuOpen)h+='<div class="bar"><label>Race date <select class="dateSel">'+opts+'</select></label><span class="small">Rolling 14 days · older shows kept for premium</span></div>';
-  h+=(toast?'<div class="msg">'+esc(toast.replace(/ pts/g,' pts'))+'</div>':'');
+  if(view.name==='tracks'&&!menuOpen)h+='<label class="small">Race date</label><select class="dateSel dateBig">'+opts+'</select>';
+  h+=(toast&&view.name!=='board'?'<div class="msg">'+esc(toast)+'</div>':'');
   h+=openBetsHtml();
   return h;
 }
 function openBetsHtml(){
   var groups={}, order=[];
   (state.bets||[]).forEach(function(b){
-    if(!b.raceKey||state.settled[b.raceKey])return;
+    if(!b.raceKey||state.settled[b.raceKey]||b.raceKey===view.raceKey)return;
     if(!groups[b.raceKey]){groups[b.raceKey]={key:b.raceKey,label:b.raceLabel||b.raceKey,count:0,total:0};order.push(b.raceKey);}
     groups[b.raceKey].count++; groups[b.raceKey].total+=b.stake;
   });
@@ -1668,16 +1717,15 @@ function matrixHtml(r){
     var interest=C.postInterest(horse.post), on=sel.indexOf(interest)>=0;
     return '<button class="pick'+(on?' on':'')+'" data-act="'+(kind==='exacta'?'exPick':'triPick')+'" data-post="'+esc(horse.post)+'" aria-pressed="'+on+'" '+(horse.scratched?'disabled':'')+'>'+(on?'✓ ':'')+'#'+esc(horse.post)+'<br><span class="small">'+esc(horse.scratched?'Scratched':horse.name)+'</span></button>';
   }).join('')+'</div>';
-  var combos=C.permutationCount(C.normalizeBoxHorses(sel).length,k), per=matrixStake[kind];
-  h+='<div class="bar"><span>Per combo</span>'+[5,10,25,50].map(function(v){return '<button data-act="matrixStake" data-kind="'+kind+'" data-s="'+v+'" class="'+(per===v?'gold':'')+'">'+v+'</button>';}).join('')+'</div>';
-  h+='<div class="bar"><span>'+C.normalizeBoxHorses(sel).length+' horses · '+combos+' combinations × '+per+'</span><b>'+pts(combos*per)+'</b></div>';
+  var combos=C.permutationCount(C.normalizeBoxHorses(sel).length,k), per=stake; matrixStake[kind]=per;
+    h+='<div class="bar"><span>'+C.normalizeBoxHorses(sel).length+' horses · '+combos+' combinations × '+pts(per)+'</span><b>Total '+pts(combos*per)+'</b></div>';
   h+='<button class="gold" data-act="'+(kind==='exacta'?'exAdd':'triAdd')+'" style="width:100%" '+(combos?'':'disabled')+'>Add '+(kind==='exacta'?'Exacta':'Trifecta')+' to slip</button></div>';
   return h;
 }
 function slipHtml(){
   var mine=state.slip, placed=state.bets;
-  var h='<div id="slip"><h3>Betting slip</h3>';
-  if(!mine.length)h+='<div>Slip empty — tap a quick bet, a Win / Place / Show odds cell, or EX / TRI.</div>';
+  if(!mine.length&&!placed.length)return '';
+  var h='<div id="slip">'+(mine.length?'<h3>Betting slip</h3>':'');
   C.slipGroups(mine).groups.forEach(function(g){
     h+='<div class="grp"><b>'+esc(g.title)+'</b></div>';
     g.bets.forEach(function(b){
@@ -1685,7 +1733,7 @@ function slipHtml(){
       h+='<div class="row"><span>'+esc(C.betLabel(b))+'<br><span class="small">'+esc(b.raceLabel)+'</span></span><span class="num"><b>'+pts(b.stake)+'</b></span><span class="num">'+(est!=null?'→ ~'+pts(est)+' est.':'')+'</span><button data-act="cancelSlip" data-id="'+b.id+'" aria-label="Remove">✕</button></div>';
     });
   });
-  if(mine.length)h+='<div class="row"><b>Total wagered</b><span class="num"><b>'+pts(C.slipTotal(state))+'</b></span><span></span><span></span></div><button class="gold" data-act="place" style="width:100%">Place bets</button>';
+  if(mine.length)h+='<div class="row"><b>Total wagered</b><span class="num"><b>'+pts(C.slipTotal(state))+'</b></span><span></span><span></span></div><button class="gold" data-act="place" style="width:100%;font-size:19px">'+C.placeBetLabel(mine.length,C.slipTotal(state))+'</button>';
   if(placed.length){
     h+='<h3 style="margin-top:14px">Placed bets</h3>';
     C.slipGroups(placed).groups.forEach(function(g){
@@ -1700,32 +1748,29 @@ function render(){
   var p=document.getElementById('panel'), d=day(), h=header();
   if(!d){p.innerHTML=h+'<div class="card">Loading this show… if it does not appear, check your internet connection.</div>';bind();return;}
   if(view.name==='tracks'){
-    var goal=C.sessionGoal(state.balance), stats=C.deriveStats(state);
-    h+='<h2>Select a track</h2><p class="muted">Pick a track, then a race. The video jumps to that race\'s betting window.</p>';
+    h+='<div class="picktitle">Pick a track</div>';
     C.trackSummaries(d.races,state.settled).forEach(function(t){
       h+='<button class="track" data-act="track" data-track="'+esc(t.track)+'">'+trackLogo(t.track,'trackLogo')+esc(t.track)+'<small>'+t.raceCount+' races'+(t.settledCount?' · '+t.settledCount+' settled':'')+'</small></button>';
     });
-    h+='<div class="card"><b>Goal: 500 pts</b><div class="goal"><i style="width:'+goal.pct+'%"></i></div><span class="muted">'+goal.balance+' / 500'+(goal.reached?' — reached! 🎉':' · '+goal.remaining+' to go')+'</span>'+
-       '<div class="muted" style="margin-top:8px">'+(stats.winPct==null?'No settled bets yet.':'Win '+stats.winPct+'% · best call '+stats.bestCall+' pts')+'<br>'+
-       stats.badges.map(function(b){return (b.earned?'':'○ ')+b.icon+' '+esc(b.label);}).join(' · ')+'</div></div>';
-    if(C.canClaimSpot(state,today))h+='<button class="green" data-act="spot" style="width:100%">Fred spots you 100 pts</button>';
-    h+=reminder()+'<p class="small">'+esc(C.nextShowMessage(today,catalog))+'<br>Test file: all 16 catalog shows embedded; new shows are fetched from the Fred\'s Fun catalog when online. Balance stays on this tablet.</p>';
+    if(C.canClaimSpot(state,today))h+='<button class="green" data-act="spot" style="width:100%">Fred spots you $100</button>';
   }
   else if(view.name==='races'){
-    h+='<button data-act="tracks">← Tracks</button><h2>'+trackLogo(view.track,'raceLogo')+esc(view.track)+'</h2>';
+    h+='<button data-act="tracks">← Tracks</button><div class="picktitle">'+esc(view.track)+'<br>Pick a race</div><div class="racegrid">';
     d.races.filter(function(r){return r.track===view.track;}).forEach(function(r){
-      var runners=r.horses.filter(function(x){return !x.scratched;}).length, scr=r.horses.length-runners;
-      h+='<button class="raceRow" data-act="race" data-key="'+esc(r.key)+'"><span><b>Race '+r.race+'</b> · '+esc(r.postTimeET||'')+' ET<br><span class="muted">'+esc(r.surface||'')+' · '+esc(r.distance||'')+' · '+runners+' runners'+(scr?' · '+scr+' scratched':'')+'</span></span>'+
-         (state.settled[r.key]?'<span class="tag done">Settled</span>':'<span class="tag">Betting open</span>')+'</button>';
+      var tag=state.settled[r.key]?'settled ✓':(state.bets.some(function(b){return b.raceKey===r.key;})?'bets open':'');
+      h+='<button data-act="race" data-key="'+esc(r.key)+'">Race '+r.race+(tag?'<span class="rsub">'+tag+'</span>':'')+'</button>';
     });
+    h+='</div>';
   }
   else if(view.name==='board'||view.name==='results'){
     var r=raceByKey(view.raceKey);
     if(!r){view.name='tracks';render();return;}
     var locked=C.isBettingLocked(state,r.key);
     if(view.name!=='results'){
-      h+='<div class="bar"><button data-act="races">← '+esc(r.track)+' races</button><button data-act="tracks">← Tracks</button></div>';
-      h+='<h2 style="margin:4px 0">'+trackLogo(r.track,'raceLogo')+esc(r.track)+' · Race '+r.race+'</h2><div class="muted">'+esc(r.surface||'')+' · '+esc(r.distance||'')+' · Post '+esc(r.postTimeET||'')+' ET</div>';
+      h+='<div class="racetitle"><h2>Race '+r.race+'</h2>'+
+      '<button class="exactaBtn'+(matrixKind==='exacta'?' on':'')+'" data-act="exacta" '+(poolOpen(r,'exacta')?'':'disabled')+'>EXACTA</button>'+
+      '<button class="trifectaBtn'+(matrixKind==='trifecta'?' on':'')+'" data-act="trifecta" '+(poolOpen(r,'trifecta')?'':'disabled')+'>TRIFECTA</button>'+
+      trackLogo(r.track,'raceLogo')+'</div>';
     }
     if(view.name==='results'&&lastResults[r.key]){
       var m=lastResults[r.key].model, net=lastResults[r.key].net;
@@ -1737,9 +1782,9 @@ function render(){
         return '<div class="resRow'+(f.place===1?' first':'')+'"><span class="medal">'+['🥇','🥈','🥉'][f.place-1]+'</span><span class="who">#'+esc(f.post)+' '+esc(f.name)+(f.tied?'<small>Tied</small>':'')+'</span><span class="pay">'+pay(f.win)+'</span><span class="pay">'+pay(f.placePay)+'</span><span class="pay">'+pay(f.show)+'</span></div>';
       }).join('');
       h+='<div class="yourBets"><h4>Your bets</h4>';
-      if(m.bets.length)h+=m.bets.map(function(b){var delta=b.returned-b.stake;return '<div class="betRow"><span>'+(b.won?'✓ ':'✕ ')+esc(b.label)+'</span><span>'+pts(b.stake)+'</span><span class="delta '+(delta>=0?'pos':'neg')+'">'+(delta>=0?'+':'')+delta+' pts</span></div>';}).join('');
+      if(m.bets.length)h+=m.bets.map(function(b){var delta=b.returned-b.stake;return '<div class="betRow"><span>'+(b.won?'✓ ':'✕ ')+esc(b.label)+'</span><span>'+pts(b.stake)+'</span><span class="delta '+(delta>=0?'pos':'neg')+'">'+(delta>=0?'+':'-')+pts(Math.abs(delta))+'</span></div>';}).join('');
       else h+='<div class="muted">No bets on this race.</div>';
-      h+='<div class="netRow"><span>Net</span><b>'+(net>=0?'+':'')+net+' pts</b></div><div class="netRow" style="border:0;margin:0;padding-top:4px"><span class="muted">Balance</span><span>'+pts(state.balance)+'</span></div></div>';
+      h+='<div class="netRow"><span>Net</span><b>'+(net>=0?'+':'-')+pts(Math.abs(net))+'</b></div><div class="netRow" style="border:0;margin:0;padding-top:4px"><span class="muted">Balance</span><span>'+pts(state.balance)+'</span></div></div>';
       var pools=[];
       if(m.exacta)pools.push(['Exacta '+m.exacta.combo.join('-'),m.exacta.payout]);
       (m.exactaAlternates||[]).forEach(function(a){pools.push(['Exacta '+a.combo.join('-')+' (tied)',a.payout]);});
@@ -1752,18 +1797,10 @@ function render(){
       h+='</div>';
     } else {
       if(locked)h+='<div class="lock">Result already shown for this race — it cannot be bet on again.</div>';
-      h+=slipHtml();
-      if(!locked){
-        h+='<div class="quick">'+C.quickBets(r.horses).map(function(q,i){var horse=r.horses.filter(function(x){return String(x.post)===String(q.horse);})[0]||{};var kind=q.id==='fav-win'?'⭐ Favourite':(q.id==='fav-show'?'⭐ Favourite':'🎯 Longshot');var qOn=state.slip.some(function(b){return b.kind==='wps'&&b.raceKey===r.key&&String(b.horse)===String(q.horse)&&b.type===q.type;});return '<button data-act="quick" data-i="'+i+'" class="'+(qOn?'on':'')+'" aria-pressed="'+qOn+'"><span class="qico">'+(qOn?'✓':'⚡')+'</span><span class="qtype">'+kind+' '+q.type+'</span><span class="qhorse">#'+esc(q.horse)+' '+esc(horse.name||'')+'</span><span class="qodds">'+pts(q.stake)+' · '+estLabel(q.odds,q.type)+'</span></button>';}).join('')+'</div>';
-        var exOpenPool=poolOpen(r,'exacta'), triOpenPool=poolOpen(r,'trifecta');
-        h+='<div class="stakeBar"><span>New bet stake</span>'+[10,25,50,100].map(function(s){return '<button data-act="stake" data-s="'+s+'" class="'+(stake===s?'gold':'')+'">'+s+'</button>';}).join('')+
-        '<span class="spacer"></span>'+
-        '<button class="exBtn'+(matrixKind==='exacta'?' on':'')+'" data-act="exacta" title="Exacta Box — pick 2+ horses, any order'+(exOpenPool?'':' (no Exacta pool in this race)')+'" aria-label="Exacta Box" aria-expanded="'+(matrixKind==='exacta')+'" '+(exOpenPool?'':'disabled')+'>🎲 EX</button>'+
-        '<button class="triBtn'+(matrixKind==='trifecta'?' on':'')+'" data-act="trifecta" title="Trifecta Box — pick 3+ horses, any order'+(triOpenPool?'':' (no Trifecta pool in this race)')+'" aria-label="Trifecta Box" aria-expanded="'+(matrixKind==='trifecta')+'" '+(triOpenPool?'':'disabled')+'>🏆 TRI</button></div>';
-        h+=matrixHtml(r);
-      }
+      if(!locked)h+=matrixHtml(r);
       var favs=C.favouritePosts(r.horses);
-      h+='<table><tr><th>Post</th><th>Horse</th><th>Win</th><th>Place est.</th><th>Show est.</th></tr>'+r.horses.map(function(horse){
+      var scale=C.boardScale(r.horses.length);
+      h+='<div class="boardwrap"><table class="boardtable" style="--rfont:'+scale.font+'px;--rsub:'+scale.sub+'px;--rpad:'+scale.pad+'px;--rodds:'+scale.odds+'px"><tr><th>#</th><th>Horse</th><th>Win</th><th>Place</th><th>Show</th></tr>'+r.horses.map(function(horse){
         var odds=C.horseWinOdds(horse), saddle=C.SADDLE[C.postInterest(horse.post)]||['#333','#fff'];
         var cells=['Win','Place','Show'].map(function(type){
           var on=state.slip.some(function(b){return b.kind==='wps'&&b.raceKey===r.key&&String(b.horse)===String(horse.post)&&b.type===type;});
@@ -1772,7 +1809,8 @@ function render(){
         }).join('');
         return '<tr class="'+(favs.indexOf(horse.post)>=0?'fav':'')+(horse.scratched?' scr':'')+'"><td><span class="post" style="background:'+saddle[0]+';color:'+saddle[1]+'">'+esc(horse.post)+'</span></td>'+
           '<td><span class="hname">'+esc(horse.name)+'</span>'+(favs.indexOf(horse.post)>=0?' ⭐ Favourite':'')+(horse.scratched?' · Scratched':'')+'<div class="hsub">'+esc(horse.jockey||'')+(horse.trainer?' · '+esc(horse.trainer):'')+'</div></td>'+cells+'</tr>';
-      }).join('')+'</table><p class="small">Place/Show prices are estimates — replay pays the official final payouts.</p>';
+      }).join('')+'</table></div>';
+      if(!locked||state.slip.length||state.bets.length)h+=slipHtml();
       if(!locked)h+='<button class="gold" data-act="seeResults" style="width:100%;font-size:18px">See results</button>';
       else if(lastResults[r.key])h+='<button class="gold" data-act="showResults" style="width:100%">See results</button>';
     }
@@ -1780,7 +1818,7 @@ function render(){
     h+='<div class="'+(view.name==='results'?'resultNav':'bar')+'">'+(next?'<button class="green" data-act="next" data-key="'+esc(next.key)+'">Next race → '+esc(next.track)+' R'+next.race+'</button>':'<button disabled>No races left</button>')+
        '<button data-act="races">Select race</button></div>';
   }
-  p.innerHTML=h; bind();
+  p.className=(view.name==='board'?'boardmode':''); p.innerHTML=h; bind();
 }
 function openRace(key){
   var r=raceByKey(key);
@@ -1805,7 +1843,7 @@ function bind(){
       else if(act==='tracks'){view={name:'tracks',track:null,raceKey:null};menuOpen=false;}
       else if(act==='races'){view={name:'races',track:view.track||(r&&r.track),raceKey:null};}
       else if(act==='race'||act==='next'||act==='openBet'){openRace(el.getAttribute('data-key'));return;}
-      else if(act==='stake'){stake=+el.getAttribute('data-s');}
+      else if(act==='stake'){stake=+el.getAttribute('data-s');matrixStake={exacta:stake,trifecta:stake};}
       else if(act==='cell'&&r){
         var post=el.getAttribute('data-post'); var horse=r.horses.filter(function(x){return String(x.post)===post;})[0];
         var res=C.toggleWpsSlip(state,{kind:'wps',type:el.getAttribute('data-type'),horse:horse.post,stake:stake,lockedOdds:C.horseWinOdds(horse),raceKey:r.key,raceLabel:r.track+' R'+r.race+' · '+C.raceDateLabel(currentDate)},r);
@@ -1833,9 +1871,9 @@ function bind(){
         if(mres.ok){matrixSel[ak]=[];matrixKind=null;}
       }
       else if(act==='cancelSlip'){C.cancelSlipItem(state,el.getAttribute('data-id'));toast='Removed from slip.';}
-      else if(act==='cancelPlaced'){var c=C.cancelPlacedBet(state,el.getAttribute('data-id'));toast=c.ok?('Cancelled — '+c.refunded+' pts refunded.'):'Bet not found.';}
+      else if(act==='cancelPlaced'){var c=C.cancelPlacedBet(state,el.getAttribute('data-id'));toast=c.ok?('Cancelled — '+pts(c.refunded)+' refunded.'):'Bet not found.';}
       else if(act==='place'){var pr=C.placeSlip(state);toast=pr.ok?('Placed '+pr.placed+' bet(s) — good luck! 🍀'):pr.error;}
-      else if(act==='spot'){var sp=C.claimSpot(state,today);toast=sp.ok?'Fred spots you 100 pts.':'Spot already claimed today.';}
+      else if(act==='spot'){var sp=C.claimSpot(state,today);toast=sp.ok?'Fred spots you $100.':'Spot already claimed today.';}
       else if(act==='dismissRem'){try{localStorage.setItem(LS_REM,String(Date.now()));}catch(e){}}
       else if(act==='likeToggle'){var likedMap=likedShows(); if(likedMap[currentDate])delete likedMap[currentDate]; else likedMap[currentDate]=true; try{localStorage.setItem(LS_LIKE,JSON.stringify(likedMap));}catch(e){}}
       else if(act==='subToggle'){subOpen=!subOpen;}
@@ -1867,6 +1905,8 @@ if(window.fetch){
     render();
   }).catch(function(){});
 }
+var splashImg=document.getElementById('splashLogo'); if(splashImg)splashImg.src=window.__FF_LOGO||'';
+setTimeout(function(){var sp=document.getElementById('splash'); if(sp)sp.style.display='none';},C.SPLASH_MS||2000);
 setVideo(day()?day().videoId:'b1rfRofkdE8',0);
 render();
 })();
